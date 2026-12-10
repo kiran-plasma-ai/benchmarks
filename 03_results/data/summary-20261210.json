@@ -1,0 +1,18 @@
+{
+  "requests": 1474,
+  "first": "2026-12-10T09:07:38.900778",
+  "last": "2026-12-10T21:31:34.315207",
+  "prompt_tokens": 92731358,
+  "cached_tokens": 90086133,
+  "decoded_tokens": 378391,
+  "cache_hit_pct": 97.14743204774376,
+  "journal_done": 1439,
+  "finish": {
+    "length": 4,
+    "tool_calls": 1398,
+    "stop": 33,
+    "cut": 4
+  },
+  "mtp_median_pct": 75.5,
+  "mtp_n": 1439
+}

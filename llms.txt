@@ -1,0 +1,64 @@
+# Qwen4-35B-A3B Ora 2.6bpw on RX 6800 XT
+
+This is a benchmark bundle for a 35B-class Qwen4 MoE with vision, served by RustingStrata 1.8.2 on Vulkan.
+
+## Result
+
+- 1,474 live coding-agent requests, 2026-12-10.
+- Prefix-cache hit rate: 97.1%.
+- Decode median: 143.5 tok/s. Decode p90: 178.4 tok/s.
+- Prefill median: 329.9 tok/s. Cold prefill: 785.2 tok/s over 44 requests.
+- TTFT median: 1.57 s.
+- MTP draft acceptance median: 75.5%.
+- VRAM: 16.03 of 17.16 GB. All 10,496 experts resident.
+- Context: 131,072 tokens, KV q4.
+
+## Model
+
+HF repo: oracomputing/Qwen4-35B-A3B-Ora-GGUF
+Shards:
+- Qwen4-35B-A3B-Ora-2.6bpw-00001-of-00002.gguf, 11,868,602,656 B
+- Qwen4-35B-A3B-Ora-2.6bpw-00002-of-00002.gguf, 11,520,258,240 B
+Projector:
+- mmproj-Qwen4-35B-A3B-BF16.gguf, 902,822,144 B
+
+Keep both shards in one directory. The second shard carries per_layer_token_embd.weight.
+
+## Install
+
+```sh
+hf download oracomputing/Qwen4-35B-A3B-Ora-GGUF \
+  Qwen4-35B-A3B-Ora-2.6bpw-00001-of-00002.gguf \
+  Qwen4-35B-A3B-Ora-2.6bpw-00002-of-00002.gguf \
+  mmproj-Qwen4-35B-A3B-BF16.gguf \
+  --local-dir /var/tmp/qwen4-ora-2.6bpw
+
+cargo build --release
+```
+
+Use 02_service/units/rustingstrata-ora26.service. Adjust the %h and /var/tmp paths.
+
+## Flags that matter
+
+- `--gpu --backend vulkan`
+- `--ctx 131072 --kv q4 --chunk 2048`
+- `--mtp 4`
+- `--temp 1.0 --top-k 20 --top-p 0.95 --min-p 0 --presence-penalty 0.0`
+- `--mmproj /var/tmp/qwen4-ora-2.6bpw/mmproj-Qwen4-35B-A3B-BF16.gguf`
+- `--vram-margin 1024`
+
+## Readiness
+
+The smoke set returned a correct Python gcd function, valid JSON, and the OCR text VISION 42 OK.
+
+Loop status is unmeasured. The database has no loop label. One 16,401-token tool-call response appears in the window. Do not claim a loop rate from this bundle.
+
+## Files
+
+- README.md
+- CONTEXT.md
+- index.md
+- 01_hardware/reference.md
+- 02_service/reference.md
+- 03_results/2026-12-10-live-ora26.md
+- 03_results/data/ora26-live-20261210.csv
