@@ -9,7 +9,20 @@
 - Stored a smoke run as `bench/results/20261212-script-smoke.*`. It verifies
   the runner and is not a configuration comparison: one 1,093-token cold
   prompt at 515.1 tok/s prefill.
-- Open: run the calibrated and chunk-size matrix with repeat/ABBA ordering.
+- Ran calibration with the same 128K q4/host-KV service settings. Best
+  profile: chunk 4096, mtp 1, short 129. The bounded calibration matrix only
+  went to 2048 prompt tokens, so its chunk comparison did not cover long
+  prompts.
+- Ran an ABBA chunk test on cold 4K/32K/70K prompts with MTP4 and host KV:
+  | target | chunk 2048 median | chunk 4096 median | gain |
+  |---|---:|---:|---:|
+  | 4K | 1296.4 | 1351.0 | +4.22% |
+  | 32K | 1102.0 | 1127.6 | +2.32% |
+  | 70K | 791.1 | 809.9 | +2.38% |
+- Kept chunk 2048 in production: the long-prompt gain is below the 5%
+  acceptance threshold, while chunk 4096 consumes the larger prefill buffer.
+- Stored the raw ABBA CSVs/JSONL/metadata, summary, calibration report, and
+  calibration profile under `bench/results/`.
 
 ## 2026-12-10
 
