@@ -1,0 +1,39 @@
+{
+  "run_id": "20261212-script-smoke",
+  "label": "script-smoke",
+  "started": "2026-12-12T20:33:05.541626+00:00",
+  "base_url": "http://127.0.0.1:8882",
+  "model": "qwen4-iq2s-rs",
+  "targets": [
+    1024
+  ],
+  "reps": 1,
+  "max_tokens": 1,
+  "config": {
+    "chunk": 2048,
+    "kv_host": "all",
+    "slots": 1
+  },
+  "binary": "/home/data3/node/models/qwen4/uncensored/work/bench/v18/rustingstrata",
+  "binary_sha256": "0af0070c45040985083c245e664f22e799bce80af2659305842c45c9dd731488",
+  "unit": "/home/data3/node/.config/systemd/user/rustingstrata-iq2s.service",
+  "unit_sha256": "4b96737dac7af89c925d1d89545b14ace8ebba52ccc6ef2a072f9b8591511536",
+  "protocol": {
+    "cold_prefix": "unique tag per row",
+    "metric": "server timings.prompt_per_second",
+    "ttft_s": "server timings.prompt_ms / 1000",
+    "ordering": "caller runs ABBA across labels; rows are single configuration"
+  },
+  "initial_stats": {
+    "vram_used": 15462748160,
+    "vram_total": 17163091968,
+    "state": "idle",
+    "slots": 1,
+    "experts": [
+      328,
+      0
+    ],
+    "draft_kind": null,
+    "ctx": 131072
+  }
+}

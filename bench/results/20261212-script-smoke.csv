@@ -1,0 +1,2 @@
+run_id,label,rep,target_words,prompt_sha256,prompt_tokens,cached_tokens,predicted_tokens,prefill_tps,decode_tps,ttft_s,wall_s,finish_reason,content_len,vram_used,vram_total,slots,experts,state,error
+20261212-script-smoke,script-smoke,0,1024,16dccf9d382f18e6203876a74505d58c20f31e9888fb3239276b92fe90a079c7,1093,0,1,515.071336741601,15.012185916735119,2.122036157,2.315179735996935,stop,5,15476895744,17163091968,1,"[7752, 0]",idle,
