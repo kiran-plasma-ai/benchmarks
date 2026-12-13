@@ -2,6 +2,21 @@
 
 ## 2026-12-13
 
+- Profiled prefill with `STRATA_PF_PROF=1` at 4K and 32K on the live
+  Ora configuration. The profiler waits at every stage, so its absolute
+  rates are not acceptance numbers.
+  | depth | MoE | attention | delta | pre | post | qsa_sel |
+  |---|---:|---:|---:|---:|---:|---:|
+  | 4K | 40.8% | 11.6% | 19.9% | 13.0% | 9.3% | 1.1% |
+  | 32K | 26.0% | 39.1% | 14.3% | 8.5% | 6.8% | 2.3% |
+- At 32K, attention grew from 295 ms in the first 4K chunk to 2,458 ms
+  in the last. MoE stayed near 0.9-1.0 s a chunk.
+- Disabling host-KV staging (`STRATA_HA_NO_STAGE=1`) reduced 32K prefill
+  to 1,036.4 tok/s, versus 1,120.1 with staging. Staging is still worth
+  keeping, but its full-prefix copy is a target.
+- Added the profile CSVs/JSONL/metadata under `bench/results/`.
+- Branch `perf/prefill-speed` created for engine work; integration and
+  production remain unchanged.
 - Benchmarked huihui abliterated ISTA IQ3_XXS with the RustingStrata
   Qwen4 Ora PLE shard. The shard-2 hash is
   `419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4`.

@@ -1,0 +1,2 @@
+run_id,label,rep,target_words,prompt_sha256,prompt_tokens,cached_tokens,predicted_tokens,prefill_tps,decode_tps,ttft_s,wall_s,finish_reason,content_len,vram_used,vram_total,slots,experts,state,error
+20261213-profile-pf-nostage,profile-pf-nostage,0,32768,89bddc1b3f89e4656ff8691e7e10606a559f2b28ec98397e5518303e6ec551e3,32841,0,1,1036.4287265785304,24.469744910005538,31.686694085,31.756095782999182,stop,5,14735740928,17163091968,1,"[6440, 0]",idle,
