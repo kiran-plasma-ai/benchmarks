@@ -1,0 +1,7 @@
+mode,pp_tokens,prefill_tps
+gather,4096,1632.6
+gather,32768,1431.4
+gather,70000,1368.1
+dp_small_tile_split,4096,1509.2
+dp_small_tile_split,32768,1410.2
+dp_small_tile_split,70000,1351.8

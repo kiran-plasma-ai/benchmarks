@@ -2,6 +2,7 @@
 
 ## 2026-12-13
 
+- Tried a small-tile DP split for grouped MoE GEMM. `gemmi_dp` already handles all non-cooperative tiles; the extra dispatch duplicated work and regressed 4K/32K/70K. Reverted; no MoE code change retained.
 - Built-in `bench` hot-path comparison:
 | build | 4K prefill | 32K prefill | 70K prefill |
 |---|---:|---:|---:|
