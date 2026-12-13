@@ -1,0 +1,3 @@
+run_id,label,rep,target_words,prompt_sha256,prompt_tokens,cached_tokens,predicted_tokens,prefill_tps,decode_tps,ttft_s,wall_s,finish_reason,content_len,vram_used,vram_total,slots,experts,state,error
+20261213-post-gather-profile2,post-gather-profile2,0,32768,8bb868fa1dfae61dd8a3c6b879a043a90a389e2864d2054d408f08cb88b4ff31,32840,0,1,1396.2510702640727,25.16380884644772,23.520125212,23.588342005999948,stop,5,14575177728,17163091968,1,"[6440, 0]",idle,
+20261213-post-gather-profile2,post-gather-profile2,0,70000,daa4c874ac482e5d2e80dbca2e8f59e468a943a50476479a25dc636ddc9c931f,70072,13,1,1362.8497599005452,35.609774840461974,51.406253324,51.4972854660009,stop,5,14620467200,17163091968,1,"[8712, 0]",idle,

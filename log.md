@@ -9,6 +9,11 @@
     profiled runs; clean prompt timing was 1,436.4 versus 1,135.4 tok/s.
   - 32K attention per chunk fell from 0.96-2.47 s to 0.74-0.82 s.
   - 70K clean prefill: gather 1,388.7 tok/s, mask 811.2 tok/s (+71%).
+  - Post-gather profile: 32K MoE 32.1%, attention 24.4%, delta 17.9%,
+    pre 10.5%, post 8.3%; 70K MoE 30.5%, attention 25.2%, delta 17.4%,
+    pre 10.2%, post 8.1%, `qsa_sel` 4.8%.
+  - Attention is flat at ~0.73-0.80 s a 4K chunk through 70K with
+    gather. The next target is MoE routing/GEMM, then delta/pre/post.
   - 9K parity returned `READY` on both paths. At 32K both returned the
     requested `READY`; one path added a period, consistent with the
     documented f32-gather versus f16-tile rounding difference.
