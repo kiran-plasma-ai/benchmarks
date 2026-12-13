@@ -2,6 +2,18 @@
 
 ## 2026-12-13
 
+- MoE sub-stage profile on the gather build with `STRATA_PF_PROF=1`:
+| stage | 32K | 70K |
+|---|---:|---:|
+| routed gate | 8.2% | 7.8% |
+| routed up | 8.9% | 8.5% |
+| routed down | **9.7%** | **9.4%** |
+| shared gate/up | 2.3% | 2.2% |
+| shared down | 0.9% | 0.9% |
+| combine/hc | 2.1% | 2.0% |
+| copy | 0.0% | 0.0% |
+- The full MoE block is about one third of prefill. Down is the largest single expert GEMM; gate+up together are about 17%.
+- Gate/up fusion would save one launch and gate-buffer traffic, not the GEMM arithmetic. The expected return is below the risk of a dual-weight shader.
 - Tried a small-tile DP split for grouped MoE GEMM. `gemmi_dp` already handles all non-cooperative tiles; the extra dispatch duplicated work and regressed 4K/32K/70K. Reverted; no MoE code change retained.
 - Built-in `bench` hot-path comparison:
 | build | 4K prefill | 32K prefill | 70K prefill |
