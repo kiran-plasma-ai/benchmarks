@@ -1,0 +1,2 @@
+run_id,label,rep,target_words,prompt_sha256,prompt_tokens,cached_tokens,predicted_tokens,prefill_tps,decode_tps,ttft_s,wall_s,finish_reason,content_len,vram_used,vram_total,slots,experts,state,error
+20261213-gather-gather,gather-gather,0,32768,cf861672a2fb3540a7809532958edcd7b4b16fdf40d11bdefbe9865cd461580c,32839,0,1,1390.5536544558672,20.0134262071053,23.615773397,23.695788986999105,stop,5,14908121088,17163091968,1,"[6440, 0]",idle,

@@ -1,0 +1,41 @@
+{
+  "run_id": "20261213-gather-mask",
+  "label": "gather-mask",
+  "started": "2026-12-13T10:22:12.022380+00:00",
+  "base_url": "http://127.0.0.1:8882",
+  "model": "qwen4-iq2s-rs",
+  "targets": [
+    32768
+  ],
+  "reps": 1,
+  "max_tokens": 1,
+  "instruction": "Reply with the single word ready.",
+  "config": {
+    "chunk": 4096,
+    "mtp": 1,
+    "kv_host": "all",
+    "qsa_gather": "mask"
+  },
+  "binary": "/home/data3/node/models/qwen4/uncensored/work/bench/rustingstrata.gather",
+  "binary_sha256": "a91fe2126bfecfbbb73fb057d367d934ddd502926541f422209ceb01528f44d3",
+  "unit": "/home/data3/node/.config/systemd/user/rustingstrata-iq2s.service",
+  "unit_sha256": "e13ed609c78f021a50c0837372ca4f8847f6bdf3565edce2032a4be58565fc9f",
+  "protocol": {
+    "cold_prefix": "unique tag per row",
+    "metric": "server timings.prompt_per_second",
+    "ttft_s": "server timings.prompt_ms / 1000",
+    "ordering": "caller runs ABBA across labels; rows are single configuration"
+  },
+  "initial_stats": {
+    "vram_used": 14957084672,
+    "vram_total": 17163091968,
+    "state": "idle",
+    "slots": 1,
+    "experts": [
+      0,
+      0
+    ],
+    "draft_kind": null,
+    "ctx": 131072
+  }
+}

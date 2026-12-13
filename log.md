@@ -2,6 +2,15 @@
 
 ## 2026-12-13
 
+- Added a Vulkan QSA gather prefill kernel on `perf/prefill-speed`
+  (head_dim 256, query group 8) and compared it with the mask/tile path
+  on the same Ora configuration.
+  - 32K server prefill: gather 1,390.6 tok/s, mask 1,099.4 tok/s on the
+    profiled runs; clean prompt timing was 1,436.4 versus 1,135.4 tok/s.
+  - 32K attention per chunk fell from 0.96-2.47 s to 0.74-0.82 s.
+  - 9K parity returned `READY` on both paths. At 32K both returned the
+    requested `READY`; one path added a period, consistent with the
+    documented f32-gather versus f16-tile rounding difference.
 - Profiled prefill with `STRATA_PF_PROF=1` at 4K and 32K on the live
   Ora configuration. The profiler waits at every stage, so its absolute
   rates are not acceptance numbers.
