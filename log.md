@@ -18,6 +18,12 @@
   | 32K | 111.1 | 114.3 |
 - Abliterated loaded 8,303 of 10,496 experts on GPU and left 2,193 on
   CPU. VRAM was 16.1-16.2 GB. Ora uses all experts and about 14.4 GB.
+- Tight-VRAM abliterated run at `--vram-margin 256` loaded 10,143 of
+  10,496 experts and used 16.83 GB. Prefill regressed to 1099.8 / 963.8 /
+  720.9 tok/s at 4K / 32K / 70K, versus 1439.1 / 1187.0 / 837.3 at the
+  1024 MB margin. Decode was unchanged: 90.3 / 114.3 tok/s.
+- Conclusion: do not trade prefill workspace for the last experts. Keep
+  the 1024 MB margin.
 - Kept Ora live. The abliterated model is available but not deployed.
 - Cleanup: kept one RustingStrata unit (`rustingstrata-iq2s`), one
   llama.cpp unit (`llama-server-inkling`), the Ora model, the Inkling
