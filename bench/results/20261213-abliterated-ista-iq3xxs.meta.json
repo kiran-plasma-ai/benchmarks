@@ -1,0 +1,45 @@
+{
+  "run_id": "20261213-abliterated-ista-iq3xxs",
+  "label": "abliterated-ista-iq3xxs",
+  "started": "2026-12-13T06:46:51.324153+00:00",
+  "base_url": "http://127.0.0.1:8882",
+  "model": "qwen4-abliterated",
+  "targets": [
+    4096,
+    32768,
+    70000
+  ],
+  "reps": 1,
+  "max_tokens": 1,
+  "config": {
+    "model": "abliterated-ista-iq3xxs",
+    "ple": "ora-shard2",
+    "ctx": 131072,
+    "kv": "q4",
+    "chunk": 4096,
+    "mtp": 1,
+    "kv_host": "all"
+  },
+  "binary": "/home/data3/node/models/qwen4/uncensored/work/bench/v18/rustingstrata",
+  "binary_sha256": "0af0070c45040985083c245e664f22e799bce80af2659305842c45c9dd731488",
+  "unit": "/home/data3/node/.config/systemd/user/rustingstrata-iq2s.service",
+  "unit_sha256": "e13ed609c78f021a50c0837372ca4f8847f6bdf3565edce2032a4be58565fc9f",
+  "protocol": {
+    "cold_prefix": "unique tag per row",
+    "metric": "server timings.prompt_per_second",
+    "ttft_s": "server timings.prompt_ms / 1000",
+    "ordering": "caller runs ABBA across labels; rows are single configuration"
+  },
+  "initial_stats": {
+    "vram_used": 16242561024,
+    "vram_total": 17163091968,
+    "state": "idle",
+    "slots": 1,
+    "experts": [
+      323,
+      5
+    ],
+    "draft_kind": null,
+    "ctx": 131072
+  }
+}

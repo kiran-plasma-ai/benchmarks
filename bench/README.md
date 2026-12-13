@@ -44,4 +44,6 @@ Rows are flushed as they complete. A failed request is stored with an `error` fi
 
 `prefill_tps` is the server-reported `timings.prompt_per_second`. `ttft_s` is server prefill time, not streamed client time-to-first-token. `wall_s` includes HTTP and generation. `cached_tokens` must be zero for a cold row.
 
+Use `--instruction` with `--max-tokens` above 1 for a decode measurement. The default instruction asks for one word, which makes decode rates meaningless.
+
 The script uses only the Python standard library. It does not start or stop a service.

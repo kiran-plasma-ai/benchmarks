@@ -1,5 +1,31 @@
 # Log
 
+## 2026-12-13
+
+- Benchmarked huihui abliterated ISTA IQ3_XXS with the RustingStrata
+  Qwen4 Ora PLE shard. The shard-2 hash is
+  `419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4`.
+- Cold prefill, one run per row:
+  | target | abliterated | Ora |
+  |---|---:|---:|
+  | 4K | 1439.1 | 1351.0 |
+  | 32K | 1187.0 | 1127.6 |
+  | 70K | 837.3 | 809.9 |
+- 64-token decode with the same prompt:
+  | target | abliterated | Ora |
+  |---|---:|---:|
+  | 4K | 91.6 | 110.7 |
+  | 32K | 111.1 | 114.3 |
+- Abliterated loaded 8,303 of 10,496 experts on GPU and left 2,193 on
+  CPU. VRAM was 16.1-16.2 GB. Ora uses all experts and about 14.4 GB.
+- Kept Ora live. The abliterated model is available but not deployed.
+- Cleanup: kept one RustingStrata unit (`rustingstrata-iq2s`), one
+  llama.cpp unit (`llama-server-inkling`), the Ora model, the Inkling
+  reference, and the abliterated model. Other models and unit files were
+  archived/removed.
+- Inkling: the local GGUF hash matches the current unsloth file; no new
+  Inkling GGUF update.
+
 ## 2026-12-12
 
 - Added `bench/prefill.py`, which runs controlled OpenAI-compatible prefill

@@ -58,13 +58,13 @@ def post_chat(base_url: str, payload: dict, timeout: float) -> tuple[dict, float
     return body, time.monotonic() - started, started
 
 
-def make_prompt(target_words: int, tag: str) -> str:
+def make_prompt(target_words: int, tag: str, instruction: str) -> str:
     # Repeating the same body keeps configurations comparable. The unique tag
     # at the front prevents the server's prefix cache from satisfying the row.
     body = " ".join(WORDS[i % len(WORDS)] for i in range(target_words))
     return (
-        f"Benchmark tag {tag}. Read the context and reply with the single word ready.\n"
-        f"{body}\nEnd of context. Reply with the single word ready."
+        f"Benchmark tag {tag}. Read the context. {instruction}\n"
+        f"{body}\nEnd of context. {instruction}"
     )
 
 
@@ -92,6 +92,7 @@ def main() -> int:
     p.add_argument("--targets", default="4096,32768,70000", help="comma-separated word targets")
     p.add_argument("--reps", type=int, default=1)
     p.add_argument("--max-tokens", type=int, default=1)
+    p.add_argument("--instruction", default="Reply with the single word ready.")
     p.add_argument("--timeout", type=float, default=1800.0)
     p.add_argument("--out-dir", default="bench/results")
     p.add_argument("--run-id", default=None)
@@ -130,6 +131,7 @@ def main() -> int:
         "targets": targets,
         "reps": args.reps,
         "max_tokens": args.max_tokens,
+        "instruction": args.instruction,
         "config": config,
         "binary": args.binary,
         "binary_sha256": binary_sha,
@@ -162,7 +164,7 @@ def main() -> int:
         for rep in range(args.reps):
             for target in targets:
                 tag = f"{run_id}-r{rep}-t{target}"
-                prompt = make_prompt(target, tag)
+                prompt = make_prompt(target, tag, args.instruction)
                 payload = {
                     "model": args.model,
                     "messages": [{"role": "user", "content": prompt}],

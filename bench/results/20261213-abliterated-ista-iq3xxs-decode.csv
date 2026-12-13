@@ -1,0 +1,3 @@
+run_id,label,rep,target_words,prompt_sha256,prompt_tokens,cached_tokens,predicted_tokens,prefill_tps,decode_tps,ttft_s,wall_s,finish_reason,content_len,vram_used,vram_total,slots,experts,state,error
+20261213-abliterated-ista-iq3xxs-decode,abliterated-ista-iq3xxs-decode,0,4096,ac7228b3c54a0e8292f9aabbe9f12a26ed09a23e177188a822672166c702c4c7,4184,0,64,1323.2033539799609,91.57030263484246,3.162023424,3.9939825740000288,length,64,16140845056,17163091968,1,"[26995, 181]",idle,
+20261213-abliterated-ista-iq3xxs-decode,abliterated-ista-iq3xxs-decode,0,32768,ff8524c8505d22b459dacabd79d218f99dc1b63aa0fde3d33163a35b8a746561,32857,13,64,1176.8775316642004,111.1426833514248,27.907746657,28.511762090000047,length,64,14763216896,17163091968,1,"[49580, 276]",idle,
