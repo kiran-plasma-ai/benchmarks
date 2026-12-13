@@ -8,6 +8,7 @@
   - 32K server prefill: gather 1,390.6 tok/s, mask 1,099.4 tok/s on the
     profiled runs; clean prompt timing was 1,436.4 versus 1,135.4 tok/s.
   - 32K attention per chunk fell from 0.96-2.47 s to 0.74-0.82 s.
+  - 70K clean prefill: gather 1,388.7 tok/s, mask 811.2 tok/s (+71%).
   - 9K parity returned `READY` on both paths. At 32K both returned the
     requested `READY`; one path added a period, consistent with the
     documented f32-gather versus f16-tile rounding difference.
