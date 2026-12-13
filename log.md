@@ -2,6 +2,13 @@
 
 ## 2026-12-13
 
+- Built-in `bench` hot-path comparison:
+| build | 4K prefill | 32K prefill | 70K prefill |
+|---|---:|---:|---:|
+| pre-gather | 1615.9 | 1147.5 | 815.9 |
+| gather | 1632.6 | 1431.4 | 1368.1 |
+| gather + device grouping | 1488.2 | 1436.9 | 1371.0 |
+- Device MoE grouping regressed 4K by 8.8% and was flat at 32K/70K. It added a per-layer GPU dispatch and offset readback; the CPU grouping was cheaper. Reverted the grouping-only changes.
 - Added a Vulkan QSA gather prefill kernel on `perf/prefill-speed`
   (head_dim 256, query group 8) and compared it with the mask/tile path
   on the same Ora configuration.

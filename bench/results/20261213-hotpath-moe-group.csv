@@ -1,0 +1,10 @@
+mode,binary,pp_tokens,prefill_tps,decode_tps
+pregather,rustingstrata.v18,4096,1615.9,63.9
+pregather,rustingstrata.v18,32768,1147.5,71.8
+pregather,rustingstrata.v18,70000,815.9,51.7
+gather,rustingstrata.gather,4096,1632.6,62.9
+gather,rustingstrata.gather,32768,1431.4,70.4
+gather,rustingstrata.gather,70000,1368.1,12.3
+grouping,rustingstrata.moegroup,4096,1488.2,62.9
+grouping,rustingstrata.moegroup,32768,1436.9,36.5
+grouping,rustingstrata.moegroup,70000,1371.0,34.7
