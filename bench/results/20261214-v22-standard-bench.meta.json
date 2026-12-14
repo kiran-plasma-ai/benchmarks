@@ -1,0 +1,44 @@
+{
+  "run_id": "20261214-v22-standard-inkling",
+  "schema": "strata.bench.v1",
+  "started": "2026-12-14T14:45:49+01:00",
+  "finished": "2026-12-14T14:47:40+01:00",
+  "unix_time": 1797256060,
+  "binary": "rustingstrata-v22 (invoked via bin/rustingstrata symlink)",
+  "binary_version": "rustingstrata 1.8.4",
+  "binary_sha256": "386cd2a63d1b39d90703bf5961d00dd9370ae13a5e0d6e69d3bda3656f5b7a8e",
+  "source_branch": "integration/v184-engine",
+  "source_commit": "82afbc15",
+  "upstream_base": "ea248e2a",
+  "model": "%h/models/inkling2/Inkling-2-Mini-UD-Q3_K_XL.gguf",
+  "lora": "%h/models/inkling2/Inkling-2-Mini-pi-adapted-lora-F16.gguf",
+  "mmproj": "%h/models/inkling2/mmproj-Inkling-2-Mini-Q8_0.gguf",
+  "config": {
+    "backend": "vulkan",
+    "gpu": true,
+    "ctx": 131072,
+    "kv": "q4",
+    "chunk": 512,
+    "effective_prefill_chunk_env": "STRATA_DS_PF_TOKENS=512",
+    "mtp": 0,
+    "vram_margin": 1024,
+    "pp": [512, 4096, 20000],
+    "tg": 128,
+    "reps": 2,
+    "env": {
+      "STRATA_DS_PF_TOKENS": "512",
+      "STRATA_NO_UPDATE_CHECK": "1",
+      "STRATA_VK_PRIORITY": "low"
+    }
+  },
+  "command": "env STRATA_DS_PF_TOKENS=512 STRATA_NO_UPDATE_CHECK=1 STRATA_VK_PRIORITY=low rustingstrata-v22 bench --model %h/models/inkling2/Inkling-2-Mini-UD-Q3_K_XL.gguf --lora %h/models/inkling2/Inkling-2-Mini-pi-adapted-lora-F16.gguf --mmproj %h/models/inkling2/mmproj-Inkling-2-Mini-Q8_0.gguf --gpu --backend vulkan --ctx 131072 --kv q4 --chunk 512 --vram-margin 1024 --pp 512,4096,20000 --tg 128 --reps 2 --json-out bench/results/20261214-v22-standard-bench.json",
+  "result_file": "20261214-v22-standard-bench.json",
+  "result_log": "20261214-v22-standard-bench.log",
+  "notes": [
+    "Service stopped before the run and restarted at 14:47:40; no other GPU clients.",
+    "bench_inkling2 writes a hardcoded JSON field chunk=1; the effective prefill chunk is 512 via STRATA_DS_PF_TOKENS=512 (same as the service unit).",
+    "The bench uses one untimed warm-up prefill before the timed repetitions.",
+    "JSON expert object reports resident 9216 / total 9216, hit rate 100.0%, 0 misses, 0 swaps; bytes_per_token is 0.0 (not populated for the Inkling2 path). The log reports 0 expert-cache slots with the slab-resident path.",
+    "v22 carries the Inkling2 unique tool-call ID fix (82afbc15) used by the completed jcode pelican task; the bench measures the same engine/model flags as v21."
+  ]
+}

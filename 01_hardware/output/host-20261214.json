@@ -1,0 +1,18 @@
+{
+  "captured": "2026-12-14T14:47:43+01:00",
+  "kernel": "7.3.8-1-cachyos",
+  "cpu": "AMD Ryzen 5 5600X 6-Core Processor",
+  "cpu_threads": 12,
+  "gpu": "AMD Radeon RX 6800 XT (NAVI21, [1002:73bf])",
+  "vram_total_bytes": 17163091968,
+  "vram_used_while_serving_bytes": 14706847744,
+  "vulkan": [
+    "apiVersion = 1.4.363",
+    "deviceName = AMD Radeon RX 6800 XT (RADV NAVI21)",
+    "driverVersion = 26.3.2",
+    "driverInfo = Mesa 26.3.2-arch3.2"
+  ],
+  "binary_version": "rustingstrata 1.8.4",
+  "binary_sha256": "386cd2a63d1b39d90703bf5961d00dd9370ae13a5e0d6e69d3bda3656f5b7a8e",
+  "calibration_profile_present": false
+}

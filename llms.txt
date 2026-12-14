@@ -1,0 +1,59 @@
+# Inkling 2 Mini UD-Q3_K_XL + pi LoRA on RX 6800 XT (RustingStrata 1.8.4 v22)
+
+This is a benchmark bundle for Inkling 2 Mini Q3_K_XL with the pi attention LoRA adapter, served by RustingStrata 1.8.4 v22 on Vulkan, plus one completed real agent task run through jcode.
+
+## Standard benchmark (2026-12-14)
+
+Built-in `rustingstrata bench`, Vulkan, ctx 131072, KV q4, chunk 512, VRAM margin 1024, reps 2, service stopped:
+
+- pp 512: prefill 845.3 tok/s mean (842.7-847.8), decode 62.4 tok/s mean (62.4-62.5)
+- pp 4096: prefill 595.6 tok/s mean (594.4-596.9), decode 55.1 tok/s mean (55.1-55.1)
+- pp 20000: prefill 516.8 tok/s mean (516.2-517.3), decode 41.2 tok/s mean (41.2-41.2)
+- experts 9,216 / 9,216 resident, 100.0% hit rate, 0 swaps, 0 expert-cache slots (slab-resident)
+- MTP none; JSON chunk field hardcoded 1 by bench_inkling2, effective chunk 512 via STRATA_DS_PF_TOKENS=512
+- LoRA 96 attention targets applied, 96 on device
+- binary version rustingstrata 1.8.4, SHA-256 386cd2a63d1b39d90703bf5961d00dd9370ae13a5e0d6e69d3bda3656f5b7a8e
+- source integration/v184-engine at 82afbc15 (upstream ea248e2a + local patches; v22 adds unique Inkling2 tool-call IDs)
+
+## Pelican agent task (2026-12-14, jcode)
+
+- Task: create a seamlessly looping SVG animation of a pelican riding a bicycle from a 461-byte `./prompt`.
+- Harness: jcode v1.7.0 (ffb2574f5), provider profile local-inkling, model inkling-2-mini, endpoint http://127.0.0.1:8882/v1.
+- Image: 03_results/pelican-bicycle.svg (7,035 B, 900x640, 7 animate + 6 animateTransform = 13 animations, XML valid) and 03_results/pelican-bicycle.png (900x640 preview, 45,667 B).
+- Session: 17 assistant turns, 16 tool calls (bash 8, read 4, todo 4), 26,950 output tokens, 27,625 uncached input, 345,645 cache read, 400,220 total tokens, 13m41s wall time (820.7 s user prompt to final assistant); session create to final 822.6 s.
+- Service journal: 17 finished requests, 26,950 output tokens, 755.7 s decode; matches the 17 assistant turns; no title-fork/composer-prediction requests. Three earlier requests from cleared predecessor session guppy are excluded.
+- Decode during session: 29.1-43.5 tok/s; cold prefill 512.7 tok/s at 14,379 prompt.
+- All 17 API calls hit the local Inkling endpoint; three read tool results returned images (image_count=1). No external provider calls occurred.
+
+## Model
+
+Text model: unsloth/Inkling-2-Mini-GGUF — Inkling-2-Mini-UD-Q3_K_XL.gguf (13,631,779,296 B)
+LoRA adapter: harness-hub/Inkling-2-Mini-pi-adapted-GGUF — Inkling-2-Mini-pi-adapted-lora-F16.gguf (26,752,000 B)
+Projector: mmproj-Inkling-2-Mini-Q8_0.gguf (345,910,944 B)
+
+## Install
+
+```sh
+hf download unsloth/Inkling-2-Mini-GGUF Inkling-2-Mini-UD-Q3_K_XL.gguf \
+  --local-dir $HOME/models/inkling2
+hf download harness-hub/Inkling-2-Mini-pi-adapted-GGUF Inkling-2-Mini-pi-adapted-lora-F16.gguf \
+  --local-dir $HOME/models/inkling2
+# place projector at $HOME/models/inkling2/mmproj-Inkling-2-Mini-Q8_0.gguf
+cargo build --release
+```
+
+Use 02_service/units/rustingstrata-inkling.service. Adjust %h/strata paths. Invoke via a binary path whose basename is `rustingstrata`.
+
+## Files
+
+- README.md
+- CONTEXT.md
+- index.md
+- 01_hardware/reference.md
+- 02_service/reference.md
+- 03_results/2026-12-14-v22-benchmark.md
+- 03_results/2026-12-14-pelican-v22-jcode.md
+- 03_results/data/pelican-session-20261214.json
+- 03_results/pelican-bicycle.svg
+- 03_results/pelican-bicycle.png
+- bench/results/20261214-v22-standard-bench.json
