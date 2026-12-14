@@ -84,6 +84,19 @@ The `rustingstrata-iq2s` journal recorded **8 finished requests** for the sessio
 | 17:47:49 | 28,192 (21,061) | 11,208 | 121.54 | 92.2 | tool_calls |
 | 17:48:00 | 31,572 (21,061) | 159 | 1.62 | 98.1 | stop |
 
+## Observational decode rate
+
+| measurement | value |
+|---|---:|
+| weighted decode rate (journal) | **110.4 tok/s** = 31,283 output tokens / 283.45 s decode |
+| per-request decode rate | 92.2-208.7 tok/s (arithmetic mean 132.5) |
+| wall-clock throughput | **97.8 tok/s** = 31,283 output tokens / 319.9 s task wall time |
+| MTP draft acceptance | 20,749 accepted / 41,967 made = **49.4%** (per-request 40.3-92.5%) |
+| output tokens per turn | 55-11,208 (median 2,122) |
+| prompt depth range | 10,987-31,572 tokens |
+
+This is an observational workload rate, not the controlled bench rate. The built-in `bench` reports 268.6 / 255.4 / 247.5 tok/s decode at pp 512 / 4K / 20K ([benchmark report](2026-12-14-v22-mtp4-benchmark.md)); it decodes only 128 greedy tokens per fixed-length prompt and accepts 612/612 (100%) MTP drafts. The pelican session instead has long variable-length thinking and tool-call outputs, grow-from-11K-to-32K context, lower and variable MTP acceptance (49.4% aggregate), and inter-turn prefill/tool/agent overhead. That is why live journal decode averages 110.4 tok/s and wall-clock throughput is 97.8 tok/s.
+
 ## Caveats
 
 - This is one agent session, not a repeatable benchmark and not a loop-rate measurement. No loop detector was installed.

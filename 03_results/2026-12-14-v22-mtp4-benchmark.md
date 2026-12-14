@@ -33,6 +33,18 @@ Measured with the RustingStrata built-in `bench` on the served model and flags: 
 
 The pp 512 prefill has a wide min-max range across only two reps; the 4K and 20K prefill numbers are tight. Against the sibling v22 MTP1 bundle, decode rises from 172.2 / 159.1 / 155.4 to 268.6 / 255.4 / 247.5 tok/s (about 1.56-1.60x) while prefill is essentially unchanged (within ~0.5% at 4K and 20K).
 
+## Controlled bench vs observational pelican rate
+
+These are different measurements and should not be compared as if they were the same workload:
+
+| measurement | decode rate | conditions |
+|---|---:|---|
+| built-in `bench`, pp 4K / 20K | 255.4 / 247.5 tok/s | greedy 128-token decode, fixed prompt lengths, 2 reps, MTP drafts accepted 612/612 (100.0%) |
+| pelican session, service journal | **110.4 tok/s weighted** (per-request 92.2-208.7) | 31,283 output tokens over 283.45 s decode across 8 variable-length tool turns; MTP drafts accepted 20,749/41,967 (49.4%) |
+| pelican session, wall clock | **97.8 tok/s** (31,283 / 319.9 s) | includes tool execution, prefill, and agent overhead |
+
+The bench measures steady-state greedy decode on repetitive fixed-length prompts, where MTP acceptance stays at 100%. The pelican run includes long varied assistant outputs and tool-call payloads, context growing from 11K to 32K, prefill work between turns, and lower MTP acceptance (per-request range 40.3-92.5%). The 110.4 tok/s journal rate is the observational live decode rate; 97.8 tok/s is the end-to-end wall-clock rate. Details are in the [pelican report](2026-12-14-pelican-v22-mtp4-jcode.md).
+
 ## Engine and model state
 
 | item | value |

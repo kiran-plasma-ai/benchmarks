@@ -20,6 +20,7 @@ Built-in `rustingstrata bench`, Vulkan, ctx 131072, KV q4, chunk 4096, MTP 4, sh
 - Task: 8 assistant turns, 7 tool calls (bash 4, write 3), 31,283 output tokens, 32,537 uncached input, 114,847 cache read, 178,667 total tokens, 5m20s wall time (319.9 s).
 - Full session start to final stop: 5m20s (320.0 s).
 - Service journal: 8 finished requests, 31,283 output tokens, 283.45 s decode; exact one-to-one match with assistant turns.
+- Observational rate: 110.4 tok/s weighted journal decode (31,283 / 283.45 s; per-request 92.2-208.7 tok/s), 97.8 tok/s wall-clock (31,283 / 319.9 s), aggregate MTP draft acceptance 49.4% (20,749/41,967). This is a variable-length agent workload; the controlled bench's 255.4 tok/s at 4K uses 128 greedy tokens per prompt and 100% MTP acceptance.
 - No length stop, retry, composer, or recap calls occurred. No loop detector.
 
 ## Model

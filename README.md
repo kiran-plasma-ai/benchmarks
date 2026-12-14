@@ -59,6 +59,17 @@ All 10,496 experts resident (100% hit rate, 0 swaps); MTP drafts accepted 612/61
 
 MTP4 lifts decode by roughly 1.56-1.60x over the sibling v22 MTP1 run (172.2 / 159.1 / 155.4 tok/s) with prefill essentially unchanged.
 
+### Controlled bench vs observational pelican rate
+
+| measurement | decode rate | what it measures |
+|---|---:|---|
+| controlled `bench` at pp 4K | 255.4 tok/s | greedy 128-token decode after prefill, 2 reps, 100% MTP draft acceptance |
+| controlled `bench` at pp 20K | 247.5 tok/s | same controlled setup at deeper context |
+| pelican session, service journal | **110.4 tok/s weighted** (31,283 tok / 283.45 s decode; per-request 92.2-208.7) | 8 variable-length agent turns; aggregate MTP acceptance 20,749/41,967 = 49.4% |
+| pelican session, wall time | **97.8 tok/s** (31,283 tok / 319.9 s) | includes tool execution, prefill, and agent overhead |
+
+The controlled bench is a repeatable steady-state decode number: it decodes only 128 greedy tokens per request, uses a fixed prompt length, and its repetitive test sequence accepts 100% of MTP drafts. The pelican session is an observational agent workload: turns vary from 55 to 11,208 output tokens, prompt depth grows from 11K to 32K, tool calls and prefill add wall time, and MTP acceptance varies from 40.3% to 92.5% per request (49.4% aggregate). The session's 110.4 tok/s is therefore the realistic live decode rate for this workload, not a contradiction of the bench.
+
 ## Model and service
 
 | item | value |

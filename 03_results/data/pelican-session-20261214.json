@@ -172,15 +172,26 @@
       "expert_hit_rate_pct": 100.0
     },
     "requests": [
-      {"at_local": "17:42:46", "id": 47, "prompt_tokens": 10987, "cached_tokens": 10733, "output_tokens": 196, "decode_s": 1.67, "decode_tok_s": 117.4, "finish": "tool_calls"},
-      {"at_local": "17:42:48", "id": 64, "prompt_tokens": 11350, "cached_tokens": 10983, "output_tokens": 55, "decode_s": 0.39, "decode_tok_s": 141.1, "finish": "tool_calls"},
-      {"at_local": "17:43:00", "id": 70, "prompt_tokens": 11585, "cached_tokens": 11406, "output_tokens": 2076, "decode_s": 11.56, "decode_tok_s": 179.6, "finish": "tool_calls"},
-      {"at_local": "17:43:57", "id": 102, "prompt_tokens": 16188, "cached_tokens": 11581, "output_tokens": 5453, "decode_s": 52.53, "decode_tok_s": 103.8, "finish": "tool_calls"},
-      {"at_local": "17:44:13", "id": 245, "prompt_tokens": 16445, "cached_tokens": 11581, "output_tokens": 2168, "decode_s": 10.39, "decode_tok_s": 208.7, "finish": "tool_calls"},
-      {"at_local": "17:45:41", "id": 284, "prompt_tokens": 21065, "cached_tokens": 16441, "output_tokens": 9968, "decode_s": 83.75, "decode_tok_s": 119.0, "finish": "tool_calls"},
-      {"at_local": "17:47:49", "id": 504, "prompt_tokens": 28192, "cached_tokens": 21061, "output_tokens": 11208, "decode_s": 121.54, "decode_tok_s": 92.2, "finish": "tool_calls"},
-      {"at_local": "17:48:00", "id": 824, "prompt_tokens": 31572, "cached_tokens": 21061, "output_tokens": 159, "decode_s": 1.62, "decode_tok_s": 98.1, "finish": "stop"}
+      {"at_local": "17:42:46", "id": 47, "prompt_tokens": 10987, "cached_tokens": 10733, "output_tokens": 196, "decode_s": 1.67, "decode_tok_s": 117.4, "finish": "tool_calls", "mtp_drafts_accepted": 139, "mtp_drafts_made": 228},
+      {"at_local": "17:42:48", "id": 64, "prompt_tokens": 11350, "cached_tokens": 10983, "output_tokens": 55, "decode_s": 0.39, "decode_tok_s": 141.1, "finish": "tool_calls", "mtp_drafts_accepted": 44, "mtp_drafts_made": 52},
+      {"at_local": "17:43:00", "id": 70, "prompt_tokens": 11585, "cached_tokens": 11406, "output_tokens": 2076, "decode_s": 11.56, "decode_tok_s": 179.6, "finish": "tool_calls", "mtp_drafts_accepted": 1583, "mtp_drafts_made": 1980},
+      {"at_local": "17:43:57", "id": 102, "prompt_tokens": 16188, "cached_tokens": 11581, "output_tokens": 5453, "decode_s": 52.53, "decode_tok_s": 103.8, "finish": "tool_calls", "mtp_drafts_accepted": 3553, "mtp_drafts_made": 7579},
+      {"at_local": "17:44:13", "id": 245, "prompt_tokens": 16445, "cached_tokens": 11581, "output_tokens": 2168, "decode_s": 10.39, "decode_tok_s": 208.7, "finish": "tool_calls", "mtp_drafts_accepted": 1709, "mtp_drafts_made": 1848},
+      {"at_local": "17:45:41", "id": 284, "prompt_tokens": 21065, "cached_tokens": 16441, "output_tokens": 9968, "decode_s": 83.75, "decode_tok_s": 119.0, "finish": "tool_calls", "mtp_drafts_accepted": 6714, "mtp_drafts_made": 12906},
+      {"at_local": "17:47:49", "id": 504, "prompt_tokens": 28192, "cached_tokens": 21061, "output_tokens": 11208, "decode_s": 121.54, "decode_tok_s": 92.2, "finish": "tool_calls", "mtp_drafts_accepted": 6902, "mtp_drafts_made": 17146},
+      {"at_local": "17:48:00", "id": 824, "prompt_tokens": 31572, "cached_tokens": 21061, "output_tokens": 159, "decode_s": 1.62, "decode_tok_s": 98.1, "finish": "stop", "mtp_drafts_accepted": 105, "mtp_drafts_made": 228}
     ],
+    "observational_rate": {
+      "weighted_decode_tok_s": 110.4,
+      "weighted_decode_basis": "31283 output tokens / 283.45 s journal decode",
+      "per_request_decode_tok_s": {"min": 92.2, "max": 208.7, "arithmetic_mean": 132.5},
+      "wall_clock_tok_s": 97.8,
+      "wall_clock_basis": "31283 output tokens / 319.938 s task wall time",
+      "mtp_drafts_accepted": 20749,
+      "mtp_drafts_made": 41967,
+      "mtp_acceptance_pct": 49.4,
+      "note": "Observational variable-length agent workload; not comparable to the controlled bench (128 greedy tokens per prompt, 100% MTP draft acceptance)."
+    },
     "notes": [
       "8 of the 8 journal requests in the session window correspond to the 8 assistant turns in the jcode session journal.",
       "All 8 requests used qwen4-iq2s-rs; finish=tool_calls on tool turns and finish=stop on the final turn; no composer, recap, or extra retry calls.",

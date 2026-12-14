@@ -16,7 +16,7 @@ What does the v22 RustingStrata integration build deliver on the Qwen4-35B-A3B O
 
 Yes for both measurements. The standard `bench` reaches 1,533 tok/s prefill at 4K and 1,437 tok/s at 20K, with 255 and 248 tok/s decode (MTP 4, q4 KV, 128K context, all 10,496 experts resident). A real jcode pelican SVG task completed in 5m20s with 31,283 output tokens across 8 assistant turns; the output is [pelican-bicycle.svg](03_results/pelican-bicycle.svg) and a rendered [PNG preview](03_results/pelican-bicycle.png).
 
-MTP4 raises decode about 1.56-1.60x over the sibling v22 MTP1 bundle while prefill stays within ~0.5% at 4K/20K.
+MTP4 raises decode about 1.56-1.60x over the sibling v22 MTP1 bundle while prefill stays within ~0.5% at 4K/20K. The controlled bench numbers are not the live agent rate: the pelican session observed 110.4 tok/s weighted journal decode (97.8 tok/s wall-clock) across 8 variable-length turns with 49.4% aggregate MTP draft acceptance; the difference is explained in the [pelican report](03_results/2026-12-14-pelican-v22-mtp4-jcode.md) and [benchmark report](03_results/2026-12-14-v22-mtp4-benchmark.md).
 
 ## Model
 
