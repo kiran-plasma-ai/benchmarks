@@ -1,0 +1,572 @@
+{
+  "schema": 2,
+  "date": "2026-12-14",
+  "task": "Create a seamlessly looping 2D SVG animation of a white pelican with a long orange-yellow beak riding a red bicycle on a flat road. Ensure both wheels are equal size, touch the same ground line, and spin forward around their hubs. Connect the pelican's orange feet to moving pedals, keep its beak clear of the handlebars, and add a subtle pedaling bob to its body. Use pure SVG <animate> or <animateTransform> tags with no external JavaScript or SVG libraries.",
+  "engine": {
+    "name": "RustingStrata",
+    "version": "1.8.4",
+    "branch": "integration/v184-engine",
+    "source_commit": "82afbc15",
+    "upstream_base": "ea248e2a",
+    "local_patch": "82afbc15 fix(inkling2): use unique tool-call ids per serve request (call_<seq>_<k>)",
+    "binary": "rustingstrata-v22 (invoked via bin/rustingstrata symlink)"
+  },
+  "binary_sha256": "386cd2a63d1b39d90703bf5961d00dd9370ae13a5e0d6e69d3bda3656f5b7a8e",
+  "model": {
+    "name": "Inkling-2-Mini-UD-Q3_K_XL.gguf",
+    "arch": "inkling2_loop",
+    "lora": "Inkling-2-Mini-pi-adapted-lora-F16.gguf",
+    "lora_targets": 96,
+    "mmproj": "mmproj-Inkling-2-Mini-Q8_0.gguf",
+    "service_alias": "inkling-q3_k_xl"
+  },
+  "artifacts": {
+    "svg": {
+      "path": "03_results/pelican-bicycle.svg",
+      "bytes": 7035,
+      "sha256": "ff9c8e395f322fcbc561b3bd1d1a2e28e50183c94503115f7fbd4b9a95b67384",
+      "viewBox": "0 0 900 640",
+      "animations": {
+        "animate": 7,
+        "animateTransform": 6
+      }
+    },
+    "png": {
+      "path": "03_results/pelican-bicycle.png",
+      "bytes": 45667,
+      "sha256": "58b4b72aff52769139884cd2774981106e4566a0889549465d30f7cf7b259be4",
+      "size": "900x640"
+    },
+    "prompt": {
+      "path": "03_results/data/pelican-prompt.txt",
+      "bytes": 461,
+      "sha256": "62bebe473b12ccfb706cc32eef3441e75cc3cbd6c2fa37211dab01387aa37f0b"
+    }
+  },
+  "harness": {
+    "name": "jcode",
+    "version": "v1.7.0 (ffb2574f5)",
+    "provider_profile": "local-inkling",
+    "model": "inkling-2-mini",
+    "endpoint": "http://127.0.0.1:8882/v1",
+    "user_prompt": "read ./prompt",
+    "user_prompt_submitted_utc": "2026-12-14T13:29:48.248Z",
+    "session_created_utc": "2026-12-14T13:29:46.400746643Z",
+    "tool_calls": 16,
+    "tool_counts": {
+      "bash": 8,
+      "read": 4,
+      "todo": 4
+    },
+    "tool_duration_ms": 1829,
+    "external_model_calls": 0,
+    "image_reads": 3,
+    "notes": [
+      "All 17 API calls went to the local Inkling endpoint; no external provider calls occurred in this session.",
+      "jcode's transport log records '[openrouter] Dropped N orphaned tool output(s) during re-ordering' on multi-turn replays; no Safety-injected missing tool output occurred and the task completed.",
+      "The prompt was read from ./prompt (461 bytes) via tool calls; the title is 'read ./prompt'."
+    ]
+  },
+  "session_log": {
+    "source": "jcode journal session_nautilus_1797254986400_bbb39bdea0991243.journal.jsonl",
+    "session_id": "session_nautilus_1797254986400_bbb39bdea0991243",
+    "title": "read ./prompt",
+    "provider_key": "local-inkling",
+    "model": "inkling-2-mini",
+    "session_start_utc": "2026-12-14T13:29:46.400746643Z",
+    "user_prompt_submitted_utc": "2026-12-14T13:29:48.248Z",
+    "first_assistant_utc": "2026-12-14T13:30:18.253440248Z",
+    "task_start_utc": "2026-12-14T13:29:48.248Z",
+    "task_end_utc": "2026-12-14T13:43:28.976482160Z",
+    "task_elapsed_s": 820.728,
+    "full_session_start_utc": "2026-12-14T13:29:46.400746643Z",
+    "full_session_end_utc": "2026-12-14T13:43:28.976482160Z",
+    "full_session_elapsed_s": 822.576,
+    "first_user_utc": "2026-12-14T13:29:46.403Z",
+    "totals": {
+      "pelican_task_only": {
+        "turns": 17,
+        "input": 27625,
+        "cache_read": 345645,
+        "output": 26950,
+        "total": 400220
+      }
+    },
+    "turns": [
+      {
+        "part": "pelican-task",
+        "at_utc": "2026-12-14T13:30:18.253440248Z",
+        "stop": "toolUse",
+        "tools": [
+          "bash"
+        ],
+        "tool_call_ids": [
+          "call_9_0"
+        ],
+        "input": 14379,
+        "cache_read": 0,
+        "output": 85,
+        "total": 14464,
+        "request_elapsed_ms": 30002
+      },
+      {
+        "part": "pelican-task",
+        "at_utc": "2026-12-14T13:30:19.940651395Z",
+        "stop": "toolUse",
+        "tools": [
+          "read"
+        ],
+        "tool_call_ids": [
+          "call_10_0"
+        ],
+        "input": 163,
+        "cache_read": 14379,
+        "output": 42,
+        "total": 14584,
+        "request_elapsed_ms": 1543
+      },
+      {
+        "part": "pelican-task",
+        "at_utc": "2026-12-14T13:30:25.665172874Z",
+        "stop": "toolUse",
+        "tools": [
+          "bash"
+        ],
+        "tool_call_ids": [
+          "call_11_0"
+        ],
+        "input": 169,
+        "cache_read": 14584,
+        "output": 220,
+        "total": 14973,
+        "request_elapsed_ms": 5683
+      },
+      {
+        "part": "pelican-task",
+        "at_utc": "2026-12-14T13:37:28.734200208Z",
+        "stop": "toolUse",
+        "tools": [
+          "bash"
+        ],
+        "tool_call_ids": [
+          "call_12_0"
+        ],
+        "input": 201,
+        "cache_read": 14753,
+        "output": 15661,
+        "total": 30615,
+        "request_elapsed_ms": 422925
+      },
+      {
+        "part": "pelican-task",
+        "at_utc": "2026-12-14T13:37:46.067838598Z",
+        "stop": "toolUse",
+        "tools": [
+          "todo"
+        ],
+        "tool_call_ids": [
+          "call_13_0"
+        ],
+        "input": 4857,
+        "cache_read": 14954,
+        "output": 217,
+        "total": 20028,
+        "request_elapsed_ms": 17178
+      },
+      {
+        "part": "pelican-task",
+        "at_utc": "2026-12-14T13:37:52.647221831Z",
+        "stop": "toolUse",
+        "tools": [
+          "todo"
+        ],
+        "tool_call_ids": [
+          "call_14_0"
+        ],
+        "input": 522,
+        "cache_read": 19811,
+        "output": 184,
+        "total": 20517,
+        "request_elapsed_ms": 6539
+      },
+      {
+        "part": "pelican-task",
+        "at_utc": "2026-12-14T13:37:57.006279807Z",
+        "stop": "toolUse",
+        "tools": [
+          "bash"
+        ],
+        "tool_call_ids": [
+          "call_15_0"
+        ],
+        "input": 341,
+        "cache_read": 20333,
+        "output": 124,
+        "total": 20798,
+        "request_elapsed_ms": 4318
+      },
+      {
+        "part": "pelican-task",
+        "at_utc": "2026-12-14T13:37:59.493088402Z",
+        "stop": "toolUse",
+        "tools": [
+          "bash"
+        ],
+        "tool_call_ids": [
+          "call_16_0"
+        ],
+        "input": 191,
+        "cache_read": 20674,
+        "output": 61,
+        "total": 20926,
+        "request_elapsed_ms": 2344
+      },
+      {
+        "part": "pelican-task",
+        "at_utc": "2026-12-14T13:38:01.366211218Z",
+        "stop": "toolUse",
+        "tools": [
+          "read"
+        ],
+        "tool_call_ids": [
+          "call_17_0"
+        ],
+        "input": 61,
+        "cache_read": 20926,
+        "output": 47,
+        "total": 21034,
+        "request_elapsed_ms": 1720
+      },
+      {
+        "part": "pelican-task",
+        "at_utc": "2026-12-14T13:42:24.018571936Z",
+        "stop": "toolUse",
+        "tools": [
+          "bash"
+        ],
+        "tool_call_ids": [
+          "call_18_0"
+        ],
+        "input": 472,
+        "cache_read": 21034,
+        "output": 8849,
+        "total": 30355,
+        "request_elapsed_ms": 262605
+      },
+      {
+        "part": "pelican-task",
+        "at_utc": "2026-12-14T13:42:36.849825761Z",
+        "stop": "toolUse",
+        "tools": [
+          "read"
+        ],
+        "tool_call_ids": [
+          "call_19_0"
+        ],
+        "input": 4637,
+        "cache_read": 21506,
+        "output": 46,
+        "total": 26189,
+        "request_elapsed_ms": 12673
+      },
+      {
+        "part": "pelican-task",
+        "at_utc": "2026-12-14T13:42:55.547429918Z",
+        "stop": "toolUse",
+        "tools": [
+          "bash"
+        ],
+        "tool_call_ids": [
+          "call_20_0"
+        ],
+        "input": 474,
+        "cache_read": 26189,
+        "output": 534,
+        "total": 27197,
+        "request_elapsed_ms": 18657
+      },
+      {
+        "part": "pelican-task",
+        "at_utc": "2026-12-14T13:42:59.030404145Z",
+        "stop": "toolUse",
+        "tools": [
+          "read"
+        ],
+        "tool_call_ids": [
+          "call_21_0"
+        ],
+        "input": 289,
+        "cache_read": 26663,
+        "output": 47,
+        "total": 26999,
+        "request_elapsed_ms": 2325
+      },
+      {
+        "part": "pelican-task",
+        "at_utc": "2026-12-14T13:43:12.962416097Z",
+        "stop": "toolUse",
+        "tools": [
+          "todo"
+        ],
+        "tool_call_ids": [
+          "call_22_0"
+        ],
+        "input": 474,
+        "cache_read": 26999,
+        "output": 369,
+        "total": 27842,
+        "request_elapsed_ms": 13885
+      },
+      {
+        "part": "pelican-task",
+        "at_utc": "2026-12-14T13:43:15.275880004Z",
+        "stop": "toolUse",
+        "tools": [
+          "todo"
+        ],
+        "tool_call_ids": [
+          "call_23_0"
+        ],
+        "input": 125,
+        "cache_read": 27473,
+        "output": 55,
+        "total": 27653,
+        "request_elapsed_ms": 2269
+      },
+      {
+        "part": "pelican-task",
+        "at_utc": "2026-12-14T13:43:20.028752809Z",
+        "stop": "toolUse",
+        "tools": [
+          "bash"
+        ],
+        "tool_call_ids": [
+          "call_24_0"
+        ],
+        "input": 61,
+        "cache_read": 27653,
+        "output": 143,
+        "total": 27857,
+        "request_elapsed_ms": 4712
+      },
+      {
+        "part": "pelican-task",
+        "at_utc": "2026-12-14T13:43:28.976482160Z",
+        "stop": "stop",
+        "tools": [],
+        "tool_call_ids": [],
+        "input": 209,
+        "cache_read": 27714,
+        "output": 266,
+        "total": 28189,
+        "request_elapsed_ms": 8801
+      }
+    ]
+  },
+  "server_journal": {
+    "unit": "rustingstrata-inkling.service",
+    "window_local": [
+      "2026-12-14 14:29:45 +01:00",
+      "2026-12-14 14:43:35 +01:00"
+    ],
+    "requests": [
+      {
+        "at_local": "14:30:18",
+        "model": "inkling-q3_k_xl",
+        "prompt_tokens": 14379,
+        "cached_tokens": 0,
+        "completion_tokens": 85,
+        "decode_s": 1.95,
+        "decode_tok_s": 43.5,
+        "prefill_tok_s": 512.7,
+        "finish": "tool_calls"
+      },
+      {
+        "at_local": "14:30:19",
+        "model": "inkling-q3_k_xl",
+        "prompt_tokens": 14542,
+        "cached_tokens": 14379,
+        "completion_tokens": 42,
+        "decode_s": 0.97,
+        "decode_tok_s": 43.5,
+        "prefill_tok_s": 284.6,
+        "finish": "tool_calls"
+      },
+      {
+        "at_local": "14:30:25",
+        "model": "inkling-q3_k_xl",
+        "prompt_tokens": 14753,
+        "cached_tokens": 14584,
+        "completion_tokens": 220,
+        "decode_s": 5.09,
+        "decode_tok_s": 43.2,
+        "prefill_tok_s": 287.4,
+        "finish": "tool_calls"
+      },
+      {
+        "at_local": "14:37:28",
+        "model": "inkling-q3_k_xl",
+        "prompt_tokens": 14954,
+        "cached_tokens": 14753,
+        "completion_tokens": 15661,
+        "decode_s": 422.27,
+        "decode_tok_s": 37.1,
+        "prefill_tok_s": 307.5,
+        "finish": "tool_calls"
+      },
+      {
+        "at_local": "14:37:46",
+        "model": "inkling-q3_k_xl",
+        "prompt_tokens": 19811,
+        "cached_tokens": 14954,
+        "completion_tokens": 217,
+        "decode_s": 5.85,
+        "decode_tok_s": 37.1,
+        "prefill_tok_s": 428.8,
+        "finish": "tool_calls"
+      },
+      {
+        "at_local": "14:37:52",
+        "model": "inkling-q3_k_xl",
+        "prompt_tokens": 20333,
+        "cached_tokens": 19811,
+        "completion_tokens": 184,
+        "decode_s": 4.98,
+        "decode_tok_s": 36.9,
+        "prefill_tok_s": 336.5,
+        "finish": "tool_calls"
+      },
+      {
+        "at_local": "14:37:57",
+        "model": "inkling-q3_k_xl",
+        "prompt_tokens": 20674,
+        "cached_tokens": 20333,
+        "completion_tokens": 124,
+        "decode_s": 3.38,
+        "decode_tok_s": 36.7,
+        "prefill_tok_s": 363.4,
+        "finish": "tool_calls"
+      },
+      {
+        "at_local": "14:37:59",
+        "model": "inkling-q3_k_xl",
+        "prompt_tokens": 20865,
+        "cached_tokens": 20674,
+        "completion_tokens": 61,
+        "decode_s": 1.67,
+        "decode_tok_s": 36.6,
+        "prefill_tok_s": 283.6,
+        "finish": "tool_calls"
+      },
+      {
+        "at_local": "14:38:01",
+        "model": "inkling-q3_k_xl",
+        "prompt_tokens": 20987,
+        "cached_tokens": 20926,
+        "completion_tokens": 47,
+        "decode_s": 1.29,
+        "decode_tok_s": 36.4,
+        "prefill_tok_s": 143.7,
+        "finish": "tool_calls"
+      },
+      {
+        "at_local": "14:42:24",
+        "model": "inkling-q3_k_xl",
+        "prompt_tokens": 21506,
+        "cached_tokens": 21034,
+        "completion_tokens": 8849,
+        "decode_s": 261.44,
+        "decode_tok_s": 33.8,
+        "prefill_tok_s": 406.8,
+        "finish": "tool_calls"
+      },
+      {
+        "at_local": "14:42:36",
+        "model": "inkling-q3_k_xl",
+        "prompt_tokens": 26143,
+        "cached_tokens": 21506,
+        "completion_tokens": 46,
+        "decode_s": 1.36,
+        "decode_tok_s": 33.9,
+        "prefill_tok_s": 409.9,
+        "finish": "tool_calls"
+      },
+      {
+        "at_local": "14:42:55",
+        "model": "inkling-q3_k_xl",
+        "prompt_tokens": 26663,
+        "cached_tokens": 26189,
+        "completion_tokens": 534,
+        "decode_s": 17.44,
+        "decode_tok_s": 30.6,
+        "prefill_tok_s": 390.6,
+        "finish": "tool_calls"
+      },
+      {
+        "at_local": "14:42:59",
+        "model": "inkling-q3_k_xl",
+        "prompt_tokens": 26952,
+        "cached_tokens": 26663,
+        "completion_tokens": 47,
+        "decode_s": 1.4,
+        "decode_tok_s": 33.7,
+        "prefill_tok_s": 312.7,
+        "finish": "tool_calls"
+      },
+      {
+        "at_local": "14:43:12",
+        "model": "inkling-q3_k_xl",
+        "prompt_tokens": 27473,
+        "cached_tokens": 26999,
+        "completion_tokens": 369,
+        "decode_s": 12.67,
+        "decode_tok_s": 29.1,
+        "prefill_tok_s": 393.2,
+        "finish": "tool_calls"
+      },
+      {
+        "at_local": "14:43:15",
+        "model": "inkling-q3_k_xl",
+        "prompt_tokens": 27598,
+        "cached_tokens": 27473,
+        "completion_tokens": 55,
+        "decode_s": 1.65,
+        "decode_tok_s": 33.3,
+        "prefill_tok_s": 203.5,
+        "finish": "tool_calls"
+      },
+      {
+        "at_local": "14:43:20",
+        "model": "inkling-q3_k_xl",
+        "prompt_tokens": 27714,
+        "cached_tokens": 27653,
+        "completion_tokens": 143,
+        "decode_s": 4.26,
+        "decode_tok_s": 33.6,
+        "prefill_tok_s": 135.7,
+        "finish": "tool_calls"
+      },
+      {
+        "at_local": "14:43:28",
+        "model": "inkling-q3_k_xl",
+        "prompt_tokens": 27923,
+        "cached_tokens": 27714,
+        "completion_tokens": 266,
+        "decode_s": 8.03,
+        "decode_tok_s": 33.1,
+        "prefill_tok_s": 272.7,
+        "finish": "stop"
+      }
+    ],
+    "totals": {
+      "finished_requests": 17,
+      "completion_tokens": 26950,
+      "decode_s": 755.7
+    },
+    "notes": [
+      "17 journal requests match the 17 assistant turns; no extra title-fork or composer-prediction requests in this session.",
+      "Three earlier requests at 14:28:58-14:29:15 belong to the cleared predecessor jcode session guppy and are excluded.",
+      "Cold prefill: 14379 prompt tokens at 512.7 tok/s (14:30:18)."
+    ]
+  }
+}
