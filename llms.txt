@@ -1,0 +1,58 @@
+# Inkling 2 Mini UD-Q3_K_XL + pi LoRA on RX 6800 XT (RustingStrata 1.8.4 v21)
+
+This is a benchmark bundle for Inkling 2 Mini Q3_K_XL with the pi attention LoRA adapter, served by RustingStrata 1.8.4 on Vulkan, plus one completed real agent task.
+
+## Standard benchmark (2026-12-14)
+
+Built-in `rustingstrata bench`, Vulkan, ctx 131072, KV q4, chunk 512, VRAM margin 1024, reps 2, service stopped:
+
+- pp 512: prefill 837.7 tok/s mean (829.3-846.2), decode 62.1 tok/s mean (62.0-62.2)
+- pp 4096: prefill 593.3 tok/s mean (591.1-595.5), decode 55.1 tok/s mean (55.0-55.1)
+- pp 20000: prefill 517.1 tok/s mean (516.6-517.6), decode 41.5 tok/s mean (41.5-41.5)
+- experts 9,216 / 9,216 resident, 100.0% hit rate, 0 swaps, 0 expert-cache slots (slab-resident)
+- MTP none; JSON chunk field hardcoded 1 by bench_inkling2, effective chunk 512 via STRATA_DS_PF_TOKENS=512
+- LoRA 96 attention targets applied, 96 on device
+- binary version rustingstrata 1.8.4, SHA-256 2e67fc2f6a595452f9e3934231e4b4cb904bf53dd7e573bed8d310ee0f449250
+
+## Pelican agent task (2026-12-14)
+
+- Task: create a seamlessly looping SVG animation of a pelican riding a bicycle from a 461-byte prompt.
+- Image: 03_results/pelican-bicycle.svg (6,129 B, 6 animateTransform + 2 animate = 8 animations, XML valid) and 03_results/pelican-bicycle.png (800x450 preview, 35,149 B).
+- Session: 17 assistant turns, 29,291 output tokens, 51,748 uncached input, 387,648 cache read, 468,687 total tokens, 17m44s wall time (1,064.2 s user prompt to final assistant).
+- Through composer-prediction event: 18m17s (1,097.0 s).
+- Service journal: 19 finished requests, 29,922 output tokens, 828.35 s decode; includes title-fork (552 tokens, finish=length) and composer-prediction (79 tokens).
+- Decode during session: 33.3-40.7 tok/s; cold prefill 504.1 / 506.7 tok/s at ~19K prompt.
+- Four image-question calls went to kimi-code/k3 external vision model, not Inkling.
+
+## Model
+
+Text model: unsloth/Inkling-2-Mini-GGUF — Inkling-2-Mini-UD-Q3_K_XL.gguf (13,631,779,296 B)
+LoRA adapter: harness-hub/Inkling-2-Mini-pi-adapted-GGUF — Inkling-2-Mini-pi-adapted-lora-F16.gguf (26,752,000 B)
+Projector: mmproj-Inkling-2-Mini-Q8_0.gguf (345,910,944 B)
+
+## Install
+
+```sh
+hf download unsloth/Inkling-2-Mini-GGUF Inkling-2-Mini-UD-Q3_K_XL.gguf \
+  --local-dir $HOME/models/inkling2
+hf download harness-hub/Inkling-2-Mini-pi-adapted-GGUF Inkling-2-Mini-pi-adapted-lora-F16.gguf \
+  --local-dir $HOME/models/inkling2
+# place projector at $HOME/models/inkling2/mmproj-Inkling-2-Mini-Q8_0.gguf
+cargo build --release
+```
+
+Use 02_service/units/rustingstrata-inkling.service. Adjust %h/strata paths. Invoke via a binary path whose basename is `rustingstrata`.
+
+## Files
+
+- README.md
+- CONTEXT.md
+- index.md
+- 01_hardware/reference.md
+- 02_service/reference.md
+- 03_results/2026-12-14-v21-benchmark.md
+- 03_results/2026-12-14-pelican-v21.md
+- 03_results/data/pelican-session-20261214.json
+- 03_results/pelican-bicycle.svg
+- 03_results/pelican-bicycle.png
+- bench/results/20261214-v21-standard-bench.json

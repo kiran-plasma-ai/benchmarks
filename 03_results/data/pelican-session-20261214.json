@@ -1,0 +1,108 @@
+{
+  "schema": "pelican-session.v1",
+  "date": "2026-12-14",
+  "engine": "RustingStrata 1.8.4 (v21)",
+  "model": "inkling-q3_k_xl",
+  "binary_sha256": "2e67fc2f6a595452f9e3934231e4b4cb904bf53dd7e573bed8d310ee0f449250",
+  "task": {
+    "prompt_file": "pelican-prompt.txt",
+    "prompt_bytes": 461,
+    "prompt_sha256": "62bebe473b12ccfb706cc32eef3441e75cc3cbd6c2fa37211dab01387aa37f0b",
+    "request": "read the @prompt"
+  },
+  "artifacts": {
+    "svg": {
+      "path": "pelican-bicycle.svg",
+      "bytes": 6129,
+      "sha256": "0df74581854e5352622705f55a2f28f2e797958dc450ca7d142420d67eab72e4",
+      "xml_well_formed": true,
+      "animate_transform_elements": 6,
+      "animate_elements": 2,
+      "script_or_external_reference_count": 0
+    },
+    "png": {
+      "path": "pelican-bicycle.png",
+      "bytes": 35149,
+      "sha256": "43694a20775c45781e10058695bf59e37a3dc057fee416d097b1c37c2d12cd13",
+      "renderer": "rsvg-convert",
+      "width": 800,
+      "height": 450
+    }
+  },
+  "session_log": {
+    "session_id": "01a27498-dbbb-73f6-a44b-85742f437f82",
+    "source": "omp session log",
+    "session_start_utc": "2026-12-14T12:48:24.507Z",
+    "first_user_utc": "2026-12-14T12:48:53.943Z",
+    "task_start_utc": "2026-12-14T12:48:53.943Z",
+    "task_end_utc": "2026-12-14T13:06:38.185Z",
+    "task_elapsed_s": 1064.242,
+    "full_session_elapsed_s": 1096.966,
+    "full_session_end_utc": "2026-12-14T13:06:41.473Z",
+    "totals": {
+      "pelican_task_only": {
+        "turns": 17,
+        "input": 51748,
+        "cache_read": 387648,
+        "output": 29291,
+        "total": 468687
+      }
+    },
+    "turns": [
+      {"part":"pelican-task","at_utc":"2026-12-14T12:49:37.347Z","stop":"toolUse","tools":["bash"],"input":19259,"cache_read":0,"output":210,"total":19469},
+      {"part":"pelican-task","at_utc":"2026-12-14T12:55:37.599Z","stop":"toolUse","tools":["write"],"input":19392,"cache_read":0,"output":11413,"total":30805},
+      {"part":"pelican-task","at_utc":"2026-12-14T12:55:48.784Z","stop":"toolUse","tools":["bash"],"input":3444,"cache_read":19392,"output":130,"total":22966},
+      {"part":"pelican-task","at_utc":"2026-12-14T12:55:51.239Z","stop":"toolUse","tools":["bash"],"input":137,"cache_read":22836,"output":70,"total":23043},
+      {"part":"pelican-task","at_utc":"2026-12-14T12:55:53.175Z","stop":"toolUse","tools":["read"],"input":7,"cache_read":23043,"output":61,"total":23111},
+      {"part":"pelican-task","at_utc":"2026-12-14T12:55:57.267Z","stop":"toolUse","tools":["read"],"input":134,"cache_read":23050,"output":134,"total":23318},
+      {"part":"pelican-task","at_utc":"2026-12-14T12:57:06.073Z","stop":"toolUse","tools":["bash"],"input":484,"cache_read":23184,"output":1785,"total":25453},
+      {"part":"pelican-task","at_utc":"2026-12-14T12:57:30.676Z","stop":"toolUse","tools":["bash"],"input":97,"cache_read":23668,"output":914,"total":24679},
+      {"part":"pelican-task","at_utc":"2026-12-14T12:57:35.587Z","stop":"toolUse","tools":["read"],"input":339,"cache_read":23765,"output":110,"total":24214},
+      {"part":"pelican-task","at_utc":"2026-12-14T12:58:21.896Z","stop":"toolUse","tools":["bash"],"input":388,"cache_read":24214,"output":700,"total":25302},
+      {"part":"pelican-task","at_utc":"2026-12-14T12:59:24.244Z","stop":"toolUse","tools":["bash"],"input":50,"cache_read":24602,"output":2297,"total":26949},
+      {"part":"pelican-task","at_utc":"2026-12-14T13:03:39.330Z","stop":"toolUse","tools":["write"],"input":2784,"cache_read":24652,"output":8497,"total":35933},
+      {"part":"pelican-task","at_utc":"2026-12-14T13:04:30.194Z","stop":"toolUse","tools":["bash"],"input":3853,"cache_read":27436,"output":1423,"total":32712},
+      {"part":"pelican-task","at_utc":"2026-12-14T13:04:35.713Z","stop":"toolUse","tools":["read"],"input":219,"cache_read":31289,"output":119,"total":31627},
+      {"part":"pelican-task","at_utc":"2026-12-14T13:05:15.401Z","stop":"toolUse","tools":["read"],"input":518,"cache_read":31627,"output":110,"total":32255},
+      {"part":"pelican-task","at_utc":"2026-12-14T13:06:23.976Z","stop":"toolUse","tools":["bash"],"input":380,"cache_read":32255,"output":868,"total":33503},
+      {"part":"pelican-task","at_utc":"2026-12-14T13:06:38.185Z","stop":"stop","tools":[],"input":263,"cache_read":32635,"output":450,"total":33348}
+    ]
+  },
+  "server_journal": {
+    "unit": "rustingstrata-inkling.service",
+    "window_local": "2026-12-14 13:48:00+01:00 .. 14:08:00+01:00",
+    "totals": {
+      "finished_requests": 19,
+      "completion_tokens": 29922,
+      "decode_s": 828.35
+    },
+    "notes": [
+      "17 of the 19 journal requests correspond to the 17 assistant turns in the session log.",
+      "13:49:52 is the title-fork request (552 tokens, finish=length) not recorded as an assistant turn; the session model_usage marks it aborted.",
+      "14:06:41 composer-prediction (79 tokens, finish=stop) is logged in a model_usage event.",
+      "Four image-question calls during the session went to kimi-code/k3 (external vision model), not Inkling; title calls went to deepseek.",
+      "Cold prefill was 504.1 / 506.7 tok/s at prompt lengths 19,259 / 19,392; decode ranged 40.7 tok/s down to 33.3 tok/s as context grew to ~33.6K."
+    ],
+    "requests": [
+      {"at_local":"13:49:37","prompt_tokens":19259,"cached_tokens":0,"completion_tokens":210,"duration_s":5.17,"decode_tok_s":40.6,"decode_s":5.17,"prefill_tok_s":504.1,"finish":"tool_calls"},
+      {"at_local":"13:49:52","prompt_tokens":19794,"cached_tokens":19259,"completion_tokens":552,"duration_s":13.55,"decode_tok_s":40.7,"decode_s":13.56,"prefill_tok_s":365.7,"finish":"length"},
+      {"at_local":"13:55:37","prompt_tokens":19392,"cached_tokens":0,"completion_tokens":11413,"duration_s":306.96,"decode_tok_s":37.2,"decode_s":306.8,"prefill_tok_s":506.7,"finish":"tool_calls"},
+      {"at_local":"13:55:48","prompt_tokens":22836,"cached_tokens":19392,"completion_tokens":130,"duration_s":3.35,"decode_tok_s":38.7,"decode_s":3.36,"prefill_tok_s":442.5,"finish":"tool_calls"},
+      {"at_local":"13:55:51","prompt_tokens":22973,"cached_tokens":22836,"completion_tokens":70,"duration_s":1.81,"decode_tok_s":38.8,"decode_s":1.8,"prefill_tok_s":242.2,"finish":"tool_calls"},
+      {"at_local":"13:55:53","prompt_tokens":23050,"cached_tokens":23043,"completion_tokens":61,"duration_s":1.58,"decode_tok_s":38.6,"decode_s":1.58,"prefill_tok_s":24.1,"finish":"tool_calls"},
+      {"at_local":"13:55:57","prompt_tokens":23184,"cached_tokens":23050,"completion_tokens":134,"duration_s":3.47,"decode_tok_s":38.6,"decode_s":3.47,"prefill_tok_s":232.7,"finish":"tool_calls"},
+      {"at_local":"13:57:06","prompt_tokens":23668,"cached_tokens":23184,"completion_tokens":1785,"duration_s":47.23,"decode_tok_s":37.8,"decode_s":47.22,"prefill_tok_s":421.5,"finish":"tool_calls"},
+      {"at_local":"13:57:30","prompt_tokens":23765,"cached_tokens":23668,"completion_tokens":914,"duration_s":24.05,"decode_tok_s":38.0,"decode_s":24.05,"prefill_tok_s":180.5,"finish":"tool_calls"},
+      {"at_local":"13:57:35","prompt_tokens":24104,"cached_tokens":23765,"completion_tokens":110,"duration_s":2.89,"decode_tok_s":38.0,"decode_s":2.89,"prefill_tok_s":367.0,"finish":"tool_calls"},
+      {"at_local":"13:58:21","prompt_tokens":24602,"cached_tokens":24214,"completion_tokens":700,"duration_s":18.52,"decode_tok_s":37.8,"decode_s":18.52,"prefill_tok_s":395.6,"finish":"tool_calls"},
+      {"at_local":"13:59:24","prompt_tokens":24652,"cached_tokens":24602,"completion_tokens":2297,"duration_s":61.93,"decode_tok_s":37.1,"decode_s":61.92,"prefill_tok_s":123.8,"finish":"tool_calls"},
+      {"at_local":"14:03:39","prompt_tokens":27436,"cached_tokens":24652,"completion_tokens":8497,"duration_s":248.40,"decode_tok_s":34.2,"decode_s":248.45,"prefill_tok_s":417.7,"finish":"tool_calls"},
+      {"at_local":"14:04:30","prompt_tokens":31289,"cached_tokens":27436,"completion_tokens":1423,"duration_s":41.50,"decode_tok_s":34.3,"decode_s":41.49,"prefill_tok_s":412.7,"finish":"tool_calls"},
+      {"at_local":"14:04:35","prompt_tokens":31508,"cached_tokens":31289,"completion_tokens":119,"duration_s":3.44,"decode_tok_s":34.5,"decode_s":3.45,"prefill_tok_s":295.1,"finish":"tool_calls"},
+      {"at_local":"14:05:15","prompt_tokens":32145,"cached_tokens":31627,"completion_tokens":110,"duration_s":3.21,"decode_tok_s":34.2,"decode_s":3.22,"prefill_tok_s":375.3,"finish":"tool_calls"},
+      {"at_local":"14:06:23","prompt_tokens":32635,"cached_tokens":32255,"completion_tokens":868,"duration_s":25.68,"decode_tok_s":33.8,"decode_s":25.68,"prefill_tok_s":371.4,"finish":"tool_calls"},
+      {"at_local":"14:06:38","prompt_tokens":32898,"cached_tokens":32635,"completion_tokens":450,"duration_s":13.36,"decode_tok_s":33.7,"decode_s":13.35,"prefill_tok_s":318.3,"finish":"stop"},
+      {"at_local":"14:06:41","prompt_tokens":33638,"cached_tokens":33348,"completion_tokens":79,"duration_s":2.37,"decode_tok_s":33.3,"decode_s":2.37,"prefill_tok_s":323.6,"finish":"stop"}
+    ]
+  }
+}
