@@ -1,0 +1,10 @@
+[14:45:49] reading 13000 MB of Inkling-2-Mini-UD-Q3_K_XL.gguf into the page cache in the background
+ATTENTION: default value of option radv_device_coherent_memory overridden by environment.
+[14:45:50] vulkan device 0: AMD Radeon RX 6800 XT (RADV NAVI21)
+[14:45:50] GPU 0: 15297 MiB free, weight budget 13717 MiB (margin 1024, reserve 0)
+[14:45:50] reading 25 MB of Inkling-2-Mini-pi-adapted-lora-F16.gguf into the page cache in the background
+[14:45:50] lora: applied 96 attention targets (%h/models/inkling2/Inkling-2-Mini-pi-adapted-lora-F16.gguf), 96 on the device
+pp    512: prefill 845.3 (842.7-847.8) tok/s | tg 128: decode 62.4 (62.4-62.5) tok/s
+pp   4096: prefill 595.6 (594.4-596.9) tok/s | tg 128: decode 55.1 (55.1-55.1) tok/s
+pp  20000: prefill 516.8 (516.2-517.3) tok/s | tg 128: decode 41.2 (41.2-41.2) tok/s
+[14:47:40] gpu: 1012 MiB in the weight budget (0 expert slots), 11917 MiB of it left
