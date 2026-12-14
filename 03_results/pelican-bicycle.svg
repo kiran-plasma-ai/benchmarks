@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="A pelican riding a bicycle">
+  <defs>
+    <linearGradient id="beakGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff9e2d"/>
+      <stop offset="1" stop-color="#ffd23f"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Sky and ground -->
+  <rect x="0" y="0" width="800" height="450" fill="#bfe3f0"/>
+  <rect x="0" y="450" width="800" height="50" fill="#8a9a5b"/>
+  <line x1="0" y1="450" x2="800" y2="450" stroke="#5c6f46" stroke-width="4"/>
+
+  <!-- Rear wheel: hub (230,390), r=60, touches ground line at y=450 -->
+  <g>
+    <circle cx="230" cy="390" r="60" fill="none" stroke="#2b2b2b" stroke-width="6"/>
+    <g>
+      <animateTransform attributeName="transform" type="rotate" from="0 230 390" to="360 230 390" dur="0.8s" repeatCount="indefinite"/>
+      <line x1="230" y1="332" x2="230" y2="448" stroke="#7a7a7a" stroke-width="3"/>
+      <line x1="180" y1="361" x2="280" y2="419" stroke="#7a7a7a" stroke-width="3"/>
+      <line x1="280" y1="361" x2="180" y2="419" stroke="#7a7a7a" stroke-width="3"/>
+    </g>
+    <circle cx="230" cy="390" r="7" fill="#2b2b2b"/>
+  </g>
+
+  <!-- Front wheel: hub (470,390), same r=60, touches the same ground line -->
+  <g>
+    <circle cx="470" cy="390" r="60" fill="none" stroke="#2b2b2b" stroke-width="6"/>
+    <g>
+      <animateTransform attributeName="transform" type="rotate" from="0 470 390" to="360 470 390" dur="0.8s" repeatCount="indefinite"/>
+      <line x1="470" y1="332" x2="470" y2="448" stroke="#7a7a7a" stroke-width="3"/>
+      <line x1="420" y1="361" x2="520" y2="419" stroke="#7a7a7a" stroke-width="3"/>
+      <line x1="520" y1="361" x2="420" y2="419" stroke="#7a7a7a" stroke-width="3"/>
+    </g>
+    <circle cx="470" cy="390" r="7" fill="#2b2b2b"/>
+  </g>
+
+  <!-- Frame -->
+  <g stroke="#c0392b" stroke-width="9" stroke-linecap="round">
+    <line x1="230" y1="390" x2="350" y2="395"/> <!-- chainstay -->
+    <line x1="230" y1="390" x2="300" y2="293"/> <!-- seat stay -->
+    <line x1="350" y1="395" x2="300" y2="290"/> <!-- seat tube -->
+    <line x1="302" y1="293" x2="462" y2="312"/> <!-- top tube -->
+    <line x1="350" y1="395" x2="462" y2="312"/> <!-- down tube -->
+    <line x1="462" y1="312" x2="470" y2="390"/> <!-- fork -->
+  </g>
+
+  <!-- Handlebars (beak stays clear: bar tops at y~288, beak tip at y~232) -->
+  <g fill="none" stroke="#2b2b2b" stroke-width="7" stroke-linecap="round">
+    <line x1="462" y1="312" x2="462" y2="294"/>
+    <path d="M 444 296 Q 462 286 484 296"/>
+  </g>
+
+  <!-- Saddle -->
+  <rect x="276" y="284" width="44" height="9" rx="4" fill="#2b2b2b"/>
+
+  <!-- Crank + pedals rotating around bottom bracket (350,395), pedal radius 15 -->
+  <g>
+    <animateTransform attributeName="transform" type="rotate" from="0 350 395" to="360 350 395" dur="0.8s" repeatCount="indefinite"/>
+    <line x1="350" y1="395" x2="365" y2="395" stroke="#444" stroke-width="6"/>
+    <rect x="358" y="391" width="16" height="8" rx="3" fill="#222"/>
+    <line x1="350" y1="395" x2="335" y2="395" stroke="#444" stroke-width="6"/>
+    <rect x="328" y="391" width="16" height="8" rx="3" fill="#222"/>
+  </g>
+
+  <!-- Far leg (behind frame), foot tracks the far pedal -->
+  <g fill="none" stroke="#ff8c00" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 322 280 L 358 340 L 335 395">
+      <animate attributeName="d" dur="0.8s" repeatCount="indefinite" calcMode="linear"
+        keyTimes="0;0.25;0.5;0.75;1"
+        values="M 322 280 L 358 340 L 335 395;
+                M 322 280 L 358 340 L 350 380;
+                M 322 280 L 358 340 L 365 395;
+                M 322 280 L 358 340 L 350 410;
+                M 322 280 L 358 340 L 335 395"/>
+    </path>
+  </g>
+  <circle fill="#ff8c00" r="7">
+    <animate attributeName="cx" dur="0.8s" repeatCount="indefinite" calcMode="linear"
+      keyTimes="0;0.25;0.5;0.75;1" values="335;350;365;350;335"/>
+    <animate attributeName="cy" dur="0.8s" repeatCount="indefinite" calcMode="linear"
+      keyTimes="0;0.25;0.5;0.75;1" values="395;380;395;410;395"/>
+  </circle>
+
+  <!-- Pelican (with a subtle pedaling bob) -->
+  <g>
+    <animateTransform attributeName="transform" type="translate" dur="0.8s" repeatCount="indefinite"
+      calcMode="linear" keyTimes="0;0.5;1" values="0 0; 0 -4; 0 0"/>
+
+    <!-- Tail -->
+    <path d="M 238 236 L 205 224 L 212 246 L 200 254 L 240 252 Z" fill="#e2e2e2"/>
+
+    <!-- Body -->
+    <ellipse cx="295" cy="242" rx="62" ry="46" fill="#ffffff" stroke="#d9d9d9" stroke-width="2"/>
+
+    <!-- Wing with a subtle flap synced to the pedals -->
+    <g>
+      <animateTransform attributeName="transform" type="rotate" dur="0.8s" repeatCount="indefinite"
+        calcMode="linear" keyTimes="0;0.5;1" values="0 288 248; -6 288 248; 0 288 248"/>
+      <ellipse cx="288" cy="240" rx="44" ry="26" fill="#ededed" stroke="#cfcfcf" stroke-width="2" transform="rotate(-18 288 240)"/>
+    </g>
+
+    <!-- Neck -->
+    <path d="M 328 214 C 356 206 392 188 406 178" fill="none" stroke="#ffffff" stroke-width="16" stroke-linecap="round"/>
+
+    <!-- Head -->
+    <circle cx="414" cy="168" r="31" fill="#ffffff"/>
+    <circle cx="425" cy="158" r="4.5" fill="#2b2b2b"/>
+
+    <!-- Long orange-yellow beak, kept clear of the handlebars -->
+    <path d="M 443 166 C 495 184 543 214 558 231 C 528 246 474 214 446 194 Z" fill="url(#beakGrad)"/>
+  </g>
+
+  <!-- Near leg (in front of frame), foot tracks the near pedal -->
+  <g fill="none" stroke="#ff8c00" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 305 282 L 341 341 L 365 395">
+      <animate attributeName="d" dur="0.8s" repeatCount="indefinite" calcMode="linear"
+        keyTimes="0;0.25;0.5;0.75;1"
+        values="M 305 282 L 341 341 L 365 395;
+                M 305 282 L 343 343 L 350 410;
+                M 305 282 L 341 341 L 335 395;
+                M 305 282 L 337 339 L 350 380;
+                M 305 282 L 341 341 L 365 395"/>
+    </path>
+  </g>
+  <circle fill="#ff8c00" r="8">
+    <animate attributeName="cx" dur="0.8s" repeatCount="indefinite" calcMode="linear"
+      keyTimes="0;0.25;0.5;0.75;1" values="365;350;335;350;365"/>
+    <animate attributeName="cy" dur="0.8s" repeatCount="indefinite" calcMode="linear"
+      keyTimes="0;0.25;0.5;0.75;1" values="395;410;395;380;395"/>
+  </circle>
+</svg>

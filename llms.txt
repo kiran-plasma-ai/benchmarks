@@ -1,0 +1,69 @@
+# Qwen4-35B-A3B Ora 2.6bpw on RX 6800 XT (RustingStrata 1.8.4 v22, MTP4 tuned, jcode)
+
+This is a benchmark bundle for a 35B-class Qwen4 MoE with vision, served by RustingStrata 1.8.4 on Vulkan with MTP4 and small-quant sampling, plus one completed real jcode agent task.
+
+## Standard benchmark (2026-12-14)
+
+Built-in `rustingstrata bench`, Vulkan, ctx 131072, KV q4, chunk 4096, MTP 4, short 129, vram-margin 1024, reps 2, service stopped:
+
+- pp 512: prefill 805.9 tok/s mean (707.9-903.9), decode 268.6 tok/s mean (267.7-269.6)
+- pp 4096: prefill 1533.3 tok/s mean (1530.1-1536.6), decode 255.4 tok/s mean (254.8-256.0)
+- pp 20000: prefill 1437.2 tok/s mean (1434.7-1439.7), decode 247.5 tok/s mean (247.4-247.7)
+- experts 10,496 / 10,496 resident, 100.0% hit rate, 0 swaps, 294.8 MB/token
+- MTP drafts accepted 612/612 (100.0%)
+- VRAM: 14,366,044,160 of 17,163,091,968 B observed; binary SHA-256 386cd2a63d1b39d90703bf5961d00dd9370ae13a5e0d6e69d3bda3656f5b7a8e
+
+## Pelican agent task (2026-12-14, jcode v1.7.0)
+
+- Task: create a seamless looping SVG animation of a pelican riding a bicycle from a 461-byte prompt (`read ./prompt`).
+- Image: 03_results/pelican-bicycle.svg (6,395 B, 6 `<animate>` + 5 `<animateTransform>`, XML valid, 800x500), 03_results/pelican-bicycle.html (6,919 B wrapper), and 03_results/pelican-bicycle.png (800x500 preview).
+- Task: 8 assistant turns, 7 tool calls (bash 4, write 3), 31,283 output tokens, 32,537 uncached input, 114,847 cache read, 178,667 total tokens, 5m20s wall time (319.9 s).
+- Full session start to final stop: 5m20s (320.0 s).
+- Service journal: 8 finished requests, 31,283 output tokens, 283.45 s decode; exact one-to-one match with assistant turns.
+- No length stop, retry, composer, or recap calls occurred. No loop detector.
+
+## Model
+
+HF repo: oracomputing/Qwen4-35B-A3B-Ora-GGUF
+Shards:
+- Qwen4-35B-A3B-Ora-2.6bpw-00001-of-00002.gguf, 11,868,602,656 B
+- Qwen4-35B-A3B-Ora-2.6bpw-00002-of-00002.gguf, 11,520,258,240 B
+Projector:
+- mmproj-Qwen4-35B-A3B-BF16.gguf, 902,822,144 B
+
+## Service profile
+
+- MTP 4 with `STRATA_MTP_ADAPT=1`
+- sampling: temp 1.0, top-k 20, top-p 0.95, min-p 0.01, presence penalty 1.5, repeat penalty 1.0
+- reasoning: effort high, thinking budget 8192
+- KV q4, context 131072, chunk 4096, short 129, VRAM margin 1024 MiB
+
+## Install
+
+```sh
+hf download oracomputing/Qwen4-35B-A3B-Ora-GGUF \
+  Qwen4-35B-A3B-Ora-2.6bpw-00001-of-00002.gguf \
+  Qwen4-35B-A3B-Ora-2.6bpw-00002-of-00002.gguf \
+  mmproj-Qwen4-35B-A3B-BF16.gguf \
+  --local-dir /var/tmp/qwen4-ora-2.6bpw
+
+cargo build --release
+```
+
+Use 02_service/units/rustingstrata-ora26.service. Adjust %h/strata and /var/tmp paths. Invoke via a binary path whose basename is `rustingstrata`.
+
+## Files
+
+- README.md
+- CONTEXT.md
+- index.md
+- 01_hardware/reference.md
+- 02_service/reference.md
+- 02_service/calibration-vulkan.json
+- 03_results/2026-12-14-v22-mtp4-benchmark.md
+- 03_results/2026-12-14-pelican-v22-mtp4-jcode.md
+- 03_results/data/pelican-session-20261214.json
+- 03_results/pelican-bicycle.svg
+- 03_results/pelican-bicycle.html
+- 03_results/pelican-bicycle.png
+- bench/results/20261214-v22-mtp4-standard-bench.json

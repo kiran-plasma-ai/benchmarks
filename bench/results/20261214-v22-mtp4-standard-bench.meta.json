@@ -1,0 +1,33 @@
+{
+  "run_id": "20261214-v22-mtp4-standard",
+  "schema": "strata.bench.v1",
+  "captured": "2026-12-14T17:49:27+01:00",
+  "reference_utc_unix": 1797266967,
+  "binary": "rustingstrata-v22",
+  "binary_version": "rustingstrata 1.8.4",
+  "binary_sha256": "386cd2a63d1b39d90703bf5961d00dd9370ae13a5e0d6e69d3bda3656f5b7a8e",
+  "source_branch": "integration/v184-engine",
+  "source_commit": "82afbc15",
+  "upstream_base": "ea248e2a",
+  "model": "/var/tmp/qwen4-ora-2.6bpw/Qwen4-35B-A3B-Ora-2.6bpw-00001-of-00002.gguf",
+  "mmproj": "/var/tmp/qwen4-ora-2.6bpw/mmproj-Qwen4-35B-A3B-BF16.gguf",
+  "config": {
+    "backend": "vulkan",
+    "gpu": true,
+    "ctx": 131072,
+    "kv": "q4",
+    "chunk": 4096,
+    "mtp": 4,
+    "short": 129,
+    "vram_margin": 1024,
+    "kv_host": "all",
+    "mtp_adapt": "1",
+    "pp": [512, 4096, 20000],
+    "tg": 128,
+    "reps": 2
+  },
+  "command": "env STRATA_KV_HOST=all STRATA_MTP_ADAPT=1 STRATA_NO_UPDATE_CHECK=1 STRATA_VK_PRIORITY=low rustingstrata bench --model /var/tmp/qwen4-ora-2.6bpw/Qwen4-35B-A3B-Ora-2.6bpw-00001-of-00002.gguf --mmproj /var/tmp/qwen4-ora-2.6bpw/mmproj-Qwen4-35B-A3B-BF16.gguf --gpu --backend vulkan --ctx 131072 --kv q4 --chunk 4096 --mtp 4 --short 129 --vram-margin 1024 --pp 512,4096,20000 --tg 128 --reps 2 --json-out bench/results/20261214-v22-mtp4-standard-bench.json",
+  "result_file": "20261214-v22-mtp4-standard-bench.json",
+  "result_log": "20261214-v22-mtp4-standard-bench.log",
+  "notes": "Service stopped before the run and restarted after; no other GPU clients. Sampler flags are irrelevant to the greedy bench and were left at the served unit values."
+}
