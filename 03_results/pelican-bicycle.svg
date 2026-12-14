@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <rect x="0" y="0" width="800" height="450" fill="#e8f4f8"/>
+  <line x1="0" y1="400" x2="800" y2="400" stroke="#555" stroke-width="3"/>
+
+  <!-- ===== Rear wheel: hub (170,340), r=60 ===== -->
+  <g>
+    <circle cx="170" cy="340" r="60" fill="none" stroke="#222" stroke-width="6"/>
+    <g>
+      <animateTransform attributeName="transform" type="rotate"
+        from="0 170 340" to="360 170 340" dur="0.9s" repeatCount="indefinite"/>
+      <line x1="170" y1="284" x2="170" y2="396" stroke="#888" stroke-width="2"/>
+      <line x1="114" y1="340" x2="226" y2="340" stroke="#888" stroke-width="2"/>
+      <line x1="130" y1="300" x2="210" y2="380" stroke="#888" stroke-width="2"/>
+      <line x1="210" y1="300" x2="130" y2="380" stroke="#888" stroke-width="2"/>
+      <circle cx="170" cy="340" r="7" fill="#333"/>
+    </g>
+  </g>
+
+  <!-- ===== Front wheel: hub (500,340), r=60 ===== -->
+  <g>
+    <circle cx="500" cy="340" r="60" fill="none" stroke="#222" stroke-width="6"/>
+    <g>
+      <animateTransform attributeName="transform" type="rotate"
+        from="0 500 340" to="360 500 340" dur="0.9s" repeatCount="indefinite"/>
+      <line x1="500" y1="284" x2="500" y2="396" stroke="#888" stroke-width="2"/>
+      <line x1="444" y1="340" x2="556" y2="340" stroke="#888" stroke-width="2"/>
+      <line x1="460" y1="300" x2="540" y2="380" stroke="#888" stroke-width="2"/>
+      <line x1="540" y1="300" x2="460" y2="380" stroke="#888" stroke-width="2"/>
+      <circle cx="500" cy="340" r="7" fill="#333"/>
+    </g>
+  </g>
+
+  <!-- ===== Red bicycle frame ===== -->
+  <g stroke="#d21f1f" stroke-width="7" fill="none" stroke-linecap="round">
+    <path d="M170 340 L310 365"/>
+    <path d="M310 365 L272 252"/>
+    <path d="M272 256 L486 276"/>
+    <path d="M310 365 L486 276"/>
+    <path d="M486 276 L500 340"/>
+    <path d="M170 340 L272 256"/>
+  </g>
+
+  <!-- Seat -->
+  <rect x="248" y="244" width="46" height="10" rx="5" fill="#222"/>
+  <!-- Handlebars -->
+  <path d="M486 276 L480 262 L530 262" stroke="#222" stroke-width="5" fill="none" stroke-linecap="round"/>
+
+  <!-- ===== Pelican ===== -->
+  <g>
+    <animateTransform attributeName="transform" type="translate"
+      values="0 0; 0 3; 0 0" dur="0.6s" repeatCount="indefinite"/>
+
+    <!-- Far leg (behind frame): hip (300,283) -> far pedal, opposite crank phase -->
+    <line x1="300" y1="283" x2="284" y2="368" stroke="#f59e0b" stroke-width="6" stroke-linecap="round">
+      <animate attributeName="x2" dur="1.2s" repeatCount="indefinite"
+        values="284;292;310;328;336;328;310;292;284"/>
+      <animate attributeName="y2" dur="1.2s" repeatCount="indefinite"
+        values="368;350;342;350;368;386;394;386;368"/>
+    </line>
+
+    <!-- Body -->
+    <ellipse cx="295" cy="252" rx="58" ry="40" fill="#fff" stroke="#ddd" stroke-width="2"
+      transform="rotate(-8 295 252)"/>
+    <!-- Wing -->
+    <path d="M270 240 Q300 260 330 245 Q305 268 272 252 Z" fill="#eee"/>
+
+    <!-- Neck + head -->
+    <path d="M330 225 Q390 200 428 208" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round"/>
+    <circle cx="432" cy="207" r="17" fill="#fff"/>
+    <circle cx="437" cy="202" r="3" fill="#222"/>
+
+    <!-- Long orange-yellow beak: tip at (575,238), well above handlebars -->
+    <path d="M444 198 L575 238 L446 218 Z" fill="#f59e0b"/>
+
+    <!-- Near leg (front): hip (318,288) -> near pedal on crank circle -->
+    <line x1="318" y1="288" x2="336" y2="368" stroke="#f59e0b" stroke-width="7" stroke-linecap="round">
+      <animate attributeName="x2" dur="1.2s" repeatCount="indefinite"
+        values="336;328;310;292;284;292;310;328;336"/>
+      <animate attributeName="y2" dur="1.2s" repeatCount="indefinite"
+        values="368;386;394;386;368;350;342;350;368"/>
+    </line>
+  </g>
+
+  <!-- ===== Crank + pedals ===== -->
+  <g>
+    <animateTransform attributeName="transform" type="rotate"
+      from="0 310 365" to="360 310 365" dur="1.2s" repeatCount="indefinite"/>
+    <line x1="310" y1="365" x2="336" y2="368" stroke="#444" stroke-width="5" stroke-linecap="round"/>
+    <rect x="326" y="364" width="20" height="7" rx="3" fill="#111"/>
+    <line x1="310" y1="365" x2="284" y2="368" stroke="#555" stroke-width="4" stroke-linecap="round"/>
+    <rect x="274" y="364" width="20" height="7" rx="3" fill="#111"/>
+    <circle cx="310" cy="365" r="8" fill="#333"/>
+  </g>
+</svg>
