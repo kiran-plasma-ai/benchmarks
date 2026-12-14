@@ -1,0 +1,180 @@
+{
+  "schema": "pelican-session.v1",
+  "date": "2026-12-14",
+  "engine": "RustingStrata 1.8.4 (v22)",
+  "binary_sha256": "386cd2a63d1b39d90703bf5961d00dd9370ae13a5e0d6e69d3bda3656f5b7a8e",
+  "model": "qwen4-iq2s-rs",
+  "harness": "jcode v1.7.0 (ffb2574f5)",
+  "task": {
+    "prompt_file": "pelican-prompt.txt",
+    "prompt_bytes": 461,
+    "prompt_sha256": "62bebe473b12ccfb706cc32eef3441e75cc3cbd6c2fa37211dab01387aa37f0b",
+    "request": "read ./prompt"
+  },
+  "artifacts": {
+    "svg": {
+      "path": "pelican-bicycle.svg",
+      "bytes": 5503,
+      "sha256": "e92b522004f58085ac87e655804cedf8a0aba21d559da04c3d2c6d4746fb1edd",
+      "xml_well_formed": true,
+      "animate_transform_elements": 6,
+      "animate_elements": 0,
+      "script_or_external_reference_count": 0
+    },
+    "png": {
+      "path": "pelican-bicycle.png",
+      "bytes": 35471,
+      "sha256": "78f267de9d83f3cce3338d4200d587401632d986819957ac42f25e4754828189",
+      "renderer": "rsvg-convert",
+      "width": 800,
+      "height": 569
+    }
+  },
+  "session_log": {
+    "source": "jcode session journal",
+    "session_id": "session_hatchling_1797256203400_bebd364b22f1424f",
+    "model": "qwen4-35b-a3b",
+    "provider_key": "openai-compatible:qwen4-eval",
+    "session_start_utc": "2026-12-14T13:50:03.403113422Z",
+    "user_prompt_submitted_utc": "2026-12-14T13:50:31.705824031Z",
+    "first_assistant_utc": "2026-12-14T13:50:44.166883493Z",
+    "task_start_utc": "2026-12-14T13:50:31.705824031Z",
+    "task_end_utc": "2026-12-14T13:55:44.602093262Z",
+    "task_elapsed_s": 312.897,
+    "full_session_start_utc": "2026-12-14T13:50:03.403113422Z",
+    "full_session_end_utc": "2026-12-14T13:55:44.602093262Z",
+    "full_session_elapsed_s": 341.199,
+    "totals": {
+      "turns": 9,
+      "input": 25108,
+      "cache_read": 138552,
+      "output": 23841,
+      "total": 187501
+    },
+    "turns": [
+      {
+        "part": "pelican-task",
+        "at_utc": "2026-12-14T13:50:44.166883493Z",
+        "stop": "toolUse",
+        "tools": ["read"],
+        "tool_call_ids": ["call_68_0"],
+        "input": 10987,
+        "cache_read": 0,
+        "output": 108,
+        "total": 11095,
+        "request_elapsed_ms": 12458
+      },
+      {
+        "part": "pelican-task",
+        "at_utc": "2026-12-14T13:52:58.730770598Z",
+        "stop": "toolUse",
+        "tools": ["bash"],
+        "tool_call_ids": ["call_100_0"],
+        "input": 234,
+        "cache_read": 10983,
+        "output": 10514,
+        "total": 21731,
+        "request_elapsed_ms": 134530
+      },
+      {
+        "part": "pelican-task",
+        "at_utc": "2026-12-14T13:53:01.725387110Z",
+        "stop": "toolUse",
+        "tools": ["read", "read"],
+        "tool_call_ids": ["call_437_0", "call_437_1"],
+        "input": 266,
+        "cache_read": 11213,
+        "output": 180,
+        "total": 11659,
+        "request_elapsed_ms": 2794
+      },
+      {
+        "part": "pelican-task",
+        "at_utc": "2026-12-14T13:55:10.648315154Z",
+        "stop": "toolUse",
+        "tools": ["bash"],
+        "tool_call_ids": ["call_445_0"],
+        "input": 4331,
+        "cache_read": 11475,
+        "output": 10113,
+        "total": 25919,
+        "request_elapsed_ms": 128867
+      },
+      {
+        "part": "pelican-task",
+        "at_utc": "2026-12-14T13:55:13.078551053Z",
+        "stop": "toolUse",
+        "tools": ["read"],
+        "tool_call_ids": ["call_767_0"],
+        "input": 298,
+        "cache_read": 15802,
+        "output": 96,
+        "total": 16196,
+        "request_elapsed_ms": 2279
+      },
+      {
+        "part": "pelican-task",
+        "at_utc": "2026-12-14T13:55:34.863420148Z",
+        "stop": "toolUse",
+        "tools": ["bash"],
+        "tool_call_ids": ["call_774_0"],
+        "input": 4040,
+        "cache_read": 16096,
+        "output": 2474,
+        "total": 22610,
+        "request_elapsed_ms": 21743
+      },
+      {
+        "part": "pelican-task",
+        "at_utc": "2026-12-14T13:55:38.166941071Z",
+        "stop": "toolUse",
+        "tools": ["bash"],
+        "tool_call_ids": ["call_829_0"],
+        "input": 2434,
+        "cache_read": 22610,
+        "output": 63,
+        "total": 25107,
+        "request_elapsed_ms": 3160
+      },
+      {
+        "part": "pelican-task",
+        "at_utc": "2026-12-14T13:55:39.822683116Z",
+        "stop": "toolUse",
+        "tools": ["bash"],
+        "tool_call_ids": ["call_838_0"],
+        "input": 85,
+        "cache_read": 25108,
+        "output": 71,
+        "total": 25264,
+        "request_elapsed_ms": 1502
+      },
+      {
+        "part": "pelican-task",
+        "at_utc": "2026-12-14T13:55:44.602093262Z",
+        "stop": "stop",
+        "tools": [],
+        "tool_call_ids": [],
+        "input": 2433,
+        "cache_read": 25265,
+        "output": 222,
+        "total": 27920,
+        "request_elapsed_ms": 4625
+      }
+    ]
+  },
+  "server_journal": {
+    "unit": "rustingstrata-iq2s.service",
+    "window_local": "2026-12-14 14:50:00+01:00 .. 14:56:00+01:00",
+    "totals": {
+      "finished_requests": 9,
+      "completion_tokens": 23841,
+      "decode_s": 282.46,
+      "expert_hit_rate_pct": 100.0
+    },
+    "notes": [
+      "9 of the 9 journal requests correspond to the 9 assistant turns in the jcode session journal.",
+      "All 9 requests used qwen4-iq2s-rs; finish=tool_calls on tool turns and finish=stop on the final turn; no composer, recap, or extra retry calls.",
+      "jcode token_usage input_tokens is the full prompt_tokens; the input field here is uncached prompt_tokens - cache_read_input_tokens, matching the prior bundle convention."
+    ]
+  }
+}

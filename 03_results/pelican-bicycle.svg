@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 640" width="900" height="640">
+  <title>Pelican on a Red Bicycle</title>
+  
+  <!-- Sky gradient -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#b3e0ff"/>
+      <stop offset="100%" stop-color="#ffffff"/>
+    </linearGradient>
+    
+    <!-- Pelican body gradient -->
+    <radialGradient id="pelican-body" cx="0.4" cy="0.3" r="0.8">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f0f0f0"/>
+    </radialGradient>
+  </defs>
+  
+  <!-- Background sky -->
+  <rect width="900" height="640" fill="url(#sky)"/>
+  
+  <!-- Ground -->
+  <rect x="0" y="540" width="900" height="100" fill="#d4d4d4"/>
+  <rect x="0" y="540" width="900" height="8" fill="#a0a0a0"/>
+  
+  <!-- Shadow under bicycle -->
+  <ellipse cx="450" cy="560" rx="180" ry="15" fill="#000000" opacity="0.15"/>
+  
+  <!-- Bicycle frame -->
+  <g>
+    <!-- Rear wheel -->
+    <g transform="translate(280, 480)">
+      <circle r="60" fill="none" stroke="#2c2c2c" stroke-width="8"/>
+      <circle r="52" fill="none" stroke="#2c2c2c" stroke-width="4"/>
+      <circle r="6" fill="#2c2c2c"/>
+      
+      <!-- Spokes -->
+      <g>
+        <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="2s" repeatCount="indefinite"/>
+        <line x1="0" y1="-52" x2="0" y2="52" stroke="#2c2c2c" stroke-width="2"/>
+        <line x1="-52" y1="0" x2="52" y2="0" stroke="#2c2c2c" stroke-width="2"/>
+        <line x1="-37" y1="-37" x2="37" y2="37" stroke="#2c2c2c" stroke-width="2"/>
+        <line x1="37" y1="-37" x2="-37" y2="37" stroke="#2c2c2c" stroke-width="2"/>
+      </g>
+    </g>
+    
+    <!-- Front wheel -->
+    <g transform="translate(620, 480)">
+      <circle r="60" fill="none" stroke="#2c2c2c" stroke-width="8"/>
+      <circle r="52" fill="none" stroke="#2c2c2c" stroke-width="4"/>
+      <circle r="6" fill="#2c2c2c"/>
+      
+      <!-- Spokes -->
+      <g>
+        <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="2s" repeatCount="indefinite"/>
+        <line x1="0" y1="-52" x2="0" y2="52" stroke="#2c2c2c" stroke-width="2"/>
+        <line x1="-52" y1="0" x2="52" y2="0" stroke="#2c2c2c" stroke-width="2"/>
+        <line x1="-37" y1="-37" x2="37" y2="37" stroke="#2c2c2c" stroke-width="2"/>
+        <line x1="37" y1="-37" x2="-37" y2="37" stroke="#2c2c2c" stroke-width="2"/>
+      </g>
+    </g>
+    
+    <!-- Frame connecting wheels -->
+    <line x1="280" y1="480" x2="450" y2="400" stroke="#e63946" stroke-width="10" stroke-linecap="round"/>
+    <line x1="620" y1="480" x2="450" y2="400" stroke="#e63946" stroke-width="10" stroke-linecap="round"/>
+    <line x1="280" y1="480" x2="350" y2="480" stroke="#e63946" stroke-width="8" stroke-linecap="round"/>
+    <line x1="620" y1="480" x2="550" y2="480" stroke="#e63946" stroke-width="8" stroke-linecap="round"/>
+    
+    <!-- Handlebars -->
+    <path d="M 450 400 L 480 370 L 520 370" fill="none" stroke="#2c2c2c" stroke-width="6" stroke-linecap="round"/>
+    
+    <!-- Seat -->
+    <rect x="420" y="380" width="40" height="20" rx="5" fill="#2c2c2c"/>
+    
+    <!-- Pedal crank -->
+    <g transform="translate(450, 400)">
+      <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="1.5s" repeatCount="indefinite"/>
+      <circle r="8" fill="#2c2c2c"/>
+      <line x1="0" y1="-30" x2="0" y2="30" stroke="#2c2c2c" stroke-width="4"/>
+      
+      <!-- Pedals -->
+      <rect x="-15" y="-32" width="30" height="8" rx="3" fill="#4a4a4a"/>
+      <rect x="-15" y="24" width="30" height="8" rx="3" fill="#4a4a4a"/>
+    </g>
+  </g>
+  
+  <!-- Pelican -->
+  <g transform="translate(450, 350)">
+    <!-- Body bobbing animation -->
+    <animateTransform attributeName="transform" type="translate" values="0 0; 0 3; 0 0" dur="0.75s" repeatCount="indefinite" additive="sum"/>
+    
+    <!-- Body -->
+    <ellipse cx="0" cy="0" rx="55" ry="70" fill="url(#pelican-body)" stroke="#2c2c2c" stroke-width="3"/>
+    
+    <!-- Neck -->
+    <path d="M 0 -70 Q 10 -90, 15 -110" fill="none" stroke="#ffffff" stroke-width="20" stroke-linecap="round"/>
+    
+    <!-- Head -->
+    <ellipse cx="15" cy="-115" rx="25" ry="30" fill="#ffffff" stroke="#2c2c2c" stroke-width="3"/>
+    
+    <!-- Beak (orange-yellow) -->
+    <path d="M 35 -115 L 80 -110 L 75 -105 L 35 -108 Z" fill="#ff9933" stroke="#2c2c2c" stroke-width="2"/>
+    <path d="M 35 -108 L 75 -105 L 70 -95 L 35 -100 Z" fill="#ffad33" stroke="#2c2c2c" stroke-width="2"/>
+    
+    <!-- Eye -->
+    <circle cx="25" cy="-120" r="4" fill="#2c2c2c"/>
+    
+    <!-- Wings -->
+    <path d="M -30 -20 Q -50 10, -40 40" fill="none" stroke="#2c2c2c" stroke-width="3"/>
+    <path d="M 30 -20 Q 50 10, 40 40" fill="none" stroke="#2c2c2c" stroke-width="3"/>
+    
+    <!-- Legs -->
+    <g>
+      <!-- Left leg (pedaling) -->
+      <path d="M -15 65 L -25 90 L -10 95" fill="none" stroke="#ff9933" stroke-width="6" stroke-linecap="round"/>
+      <animateTransform attributeName="transform" type="rotate" from="0 -15 65" to="360 -15 65" dur="1.5s" repeatCount="indefinite"/>
+    </g>
+    
+    <g>
+      <!-- Right leg (pedaling) -->
+      <path d="M 15 65 L 25 90 L 10 95" fill="none" stroke="#ff9933" stroke-width="6" stroke-linecap="round"/>
+      <animateTransform attributeName="transform" type="rotate" from="0 15 65" to="360 15 65" dur="1.5s" repeatCount="indefinite"/>
+    </g>
+  </g>
+</svg>
