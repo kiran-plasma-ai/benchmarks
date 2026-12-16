@@ -18,8 +18,8 @@ Each benchmark run or model/engine version lives on its own branch; `main` is th
 All imported branches preserve the exact commit SHAs and trees of their source repositories. The branch
 histories are independent (unrelated roots); `main` is not an ancestor of the benchmark branches.
 
-The seven legacy source repositories were moved intact to
-`../archive/benchmarks-pre-consolidation-20261216/` after verification.
+The seven legacy source repositories were archived during migration, verified against these branches,
+and removed on 2026-12-16.
 
 ## Creating or inspecting runs with Worktrunk (`wt`)
 
