@@ -27,16 +27,16 @@ One benchmark repository, one branch per run:
 
 ```sh
 # list worktrees and local branches without worktrees
-wt -C /home/data3/node/strata/benchmarks list --branches
+wt -C /path/to/benchmarks list --branches
 
 # open an existing benchmark branch in its own worktree
-wt -C /home/data3/node/strata/benchmarks switch qwen4-ora26-v22-mtp4
+wt -C /path/to/benchmarks switch qwen4-ora26-v22-mtp4
 
 # create a new experiment branch from the default branch (main)
-wt -C /home/data3/node/strata/benchmarks switch --create qwen4-ora26-v22-mtp4-next
+wt -C /path/to/benchmarks switch --create qwen4-ora26-v22-mtp4-next
 
 # create a new experiment from the current checkout instead of main
-wt -C /home/data3/node/strata/benchmarks switch --create qwen4-ora26-v22-mtp4-ab --base HEAD
+wt -C /path/to/benchmarks switch --create qwen4-ora26-v22-mtp4-ab --base HEAD
 ```
 
 Worktrunk creates new worktrees as siblings by default (`../benchmarks.<branch>`). For non-interactive
@@ -44,15 +44,23 @@ automation pass `--no-cd --no-hooks`. Shell integration and the omp plugin were 
 
 ## Public repository mapping
 
-| Local branch | Public repository | Status |
+All seven run branches are published in the single unified public repository
+`kiran-plasma-ai/rx6800xt-qwen4-rustingstrata-vulkan-benchmarks`; `main` holds this index and branch map.
+Each branch keeps its exact imported commits and tree.
+
+| Local branch | Public location | Status |
 |---|---|---|
-| `qwen4-iq2s` | `kiran-plasma-ai/rx6800xt-qwen4-rustingstrata-vulkan-benchmarks` | already public; local branch matches its published tree |
-| `qwen4-ora26-v22-mtp4` | `kiran-plasma-ai/rx6800xt-qwen4-ora26-rustingstrata-vulkan-v22-mtp4-benchmarks` | already public; branch commits `d0513a7..764c959` match |
-| `qwen4-ora26-base`, `qwen4-ora26-v21`, `qwen4-ora26-v22`, `inkling2-v21`, `inkling2-v22` | none | not published |
+| `qwen4-iq2s` | `kiran-plasma-ai/rx6800xt-qwen4-rustingstrata-vulkan-benchmarks` branch `qwen4-iq2s` | published; preserves the original public `main` history |
+| `qwen4-ora26-base` | `kiran-plasma-ai/rx6800xt-qwen4-rustingstrata-vulkan-benchmarks` branch `qwen4-ora26-base` | published |
+| `qwen4-ora26-v21` | `kiran-plasma-ai/rx6800xt-qwen4-rustingstrata-vulkan-benchmarks` branch `qwen4-ora26-v21` | published |
+| `qwen4-ora26-v22` | `kiran-plasma-ai/rx6800xt-qwen4-rustingstrata-vulkan-benchmarks` branch `qwen4-ora26-v22` | published |
+| `qwen4-ora26-v22-mtp4` | `kiran-plasma-ai/rx6800xt-qwen4-rustingstrata-vulkan-benchmarks` branch `qwen4-ora26-v22-mtp4` | published; history from the retired standalone MTP4 repository |
+| `inkling2-v21` | `kiran-plasma-ai/rx6800xt-qwen4-rustingstrata-vulkan-benchmarks` branch `inkling2-v21` | published |
+| `inkling2-v22` | `kiran-plasma-ai/rx6800xt-qwen4-rustingstrata-vulkan-benchmarks` branch `inkling2-v22` | published |
+
+The standalone `rx6800xt-qwen4-ora26-rustingstrata-vulkan-v22-mtp4-benchmarks` repository was retired on
+2026-12-16; its history is preserved as branch `qwen4-ora26-v22-mtp4` in the unified repository.
 
 Other public benchmark-related repositories not represented by these seven legacy local repos:
 `kiran-plasma-ai/rx6800xt-llama-cpp-benchmarks` and `kiran-plasma-ai/bonsai-vulkan-rdna2`.
-They were not imported, pushed to, or deleted during this consolidation; publication mapping is a future
-decision.
-
-The consolidated repository has no remote configured, and no GitHub repository was modified or pushed to.
+They were not imported, pushed to, or deleted during this consolidation.
