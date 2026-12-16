@@ -1,0 +1,653 @@
+{
+  "schema": "pelican-session.v1",
+  "date": "2026-12-16",
+  "engine": "RustingStrata 1.8.5 (v29)",
+  "binary_sha256": "53dc80b55b6a884d5a03b6b897e0907a59ad4a92f5a531fb891574422067f0c7",
+  "model": "qwen4-iq2s-rs",
+  "harness": "jcode v1.9.0 (00b4e084f)",
+  "task": {
+    "prompt_file": "pelican-prompt.txt",
+    "prompt_bytes": 461,
+    "prompt_sha256": "62bebe473b12ccfb706cc32eef3441e75cc3cbd6c2fa37211dab01387aa37f0b",
+    "request": "read ./prompt"
+  },
+  "artifacts": {
+    "svg": {
+      "path": "pelican-bicycle.svg",
+      "bytes": 6026,
+      "sha256": "b293491cd0cca2c2ef2aeec6d75d6abf5657a0f3d15ff5dd5331fe5ae2c110b8",
+      "xml_well_formed": true,
+      "viewBox": "0 0 760 440",
+      "width": 760,
+      "height": 440,
+      "animate_transform_elements": 7,
+      "animate_elements": 0,
+      "script_or_external_reference_count": 0
+    },
+    "png": {
+      "path": "pelican-bicycle.png",
+      "bytes": 42271,
+      "sha256": "d1ee2e092be4a908e735f165d32a7c35d92eebb86b6e23977afa399497b5c14f",
+      "renderer": "rsvg-convert",
+      "source": "pelican-bicycle.svg",
+      "width": 800,
+      "height": 500
+    }
+  },
+  "session_log": {
+    "source": "jcode session journal",
+    "session_id": "session_herb_1797446946064_4b1d65ba5d48ddd3",
+    "model": "qwen4-35b-a3b",
+    "provider_key": "qwen4-eval",
+    "session_start_utc": "2026-12-16T18:49:06.064984553Z",
+    "user_prompt_submitted_utc": "2026-12-16T18:49:06.081011689Z",
+    "first_assistant_utc": "2026-12-16T18:49:15.706251190Z",
+    "task_start_utc": "2026-12-16T18:49:06.081011689Z",
+    "task_end_utc": "2026-12-16T18:56:36.668581565Z",
+    "task_elapsed_s": 450.588,
+    "full_session_start_utc": "2026-12-16T18:49:06.064984553Z",
+    "full_session_end_utc": "2026-12-16T18:56:36.719848868Z",
+    "full_session_elapsed_s": 450.655,
+    "totals": {
+      "turns": 20,
+      "input": 43212,
+      "cache_read": 450701,
+      "output": 48768,
+      "total": 542681
+    },
+    "turns": [
+      {
+        "part": "pelican-task",
+        "at_utc": "2026-12-16T18:49:15.706251190Z",
+        "stop": "toolUse",
+        "tools": [
+          "agentgrep"
+        ],
+        "tool_call_ids": [
+          "call_8_0"
+        ],
+        "input": 11237,
+        "cache_read": 0,
+        "output": 55,
+        "total": 11292,
+        "request_elapsed_ms": 9622
+      },
+      {
+        "part": "pelican-task",
+        "at_utc": "2026-12-16T18:49:17.418625791Z",
+        "stop": "toolUse",
+        "tools": [
+          "read"
+        ],
+        "tool_call_ids": [
+          "call_9_0"
+        ],
+        "input": 114,
+        "cache_read": 11293,
+        "output": 48,
+        "total": 11455,
+        "request_elapsed_ms": 1649
+      },
+      {
+        "part": "pelican-task",
+        "at_utc": "2026-12-16T18:49:46.496341871Z",
+        "stop": "toolUse",
+        "tools": [
+          "bash"
+        ],
+        "tool_call_ids": [
+          "call_10_0"
+        ],
+        "input": 177,
+        "cache_read": 11456,
+        "output": 3235,
+        "total": 14868,
+        "request_elapsed_ms": 29034
+      },
+      {
+        "part": "pelican-task",
+        "at_utc": "2026-12-16T18:49:48.431370895Z",
+        "stop": "toolUse",
+        "tools": [
+          "agentgrep",
+          "bash"
+        ],
+        "tool_call_ids": [
+          "call_11_0",
+          "call_11_1"
+        ],
+        "input": 255,
+        "cache_read": 11629,
+        "output": 132,
+        "total": 12016,
+        "request_elapsed_ms": 1783
+      },
+      {
+        "part": "pelican-task",
+        "at_utc": "2026-12-16T18:51:59.217418912Z",
+        "stop": "toolUse",
+        "tools": [
+          "bash"
+        ],
+        "tool_call_ids": [
+          "call_12_0"
+        ],
+        "input": 594,
+        "cache_read": 11629,
+        "output": 15661,
+        "total": 27884,
+        "request_elapsed_ms": 130608
+      },
+      {
+        "part": "pelican-task",
+        "at_utc": "2026-12-16T18:54:54.278256636Z",
+        "stop": "toolUse",
+        "tools": [
+          "bash"
+        ],
+        "tool_call_ids": [
+          "call_13_0"
+        ],
+        "input": 3683,
+        "cache_read": 12219,
+        "output": 20489,
+        "total": 36391,
+        "request_elapsed_ms": 174914
+      },
+      {
+        "part": "pelican-task",
+        "at_utc": "2026-12-16T18:55:15.354336926Z",
+        "stop": "toolUse",
+        "tools": [
+          "bash"
+        ],
+        "tool_call_ids": [
+          "call_15_0"
+        ],
+        "input": 4385,
+        "cache_read": 15898,
+        "output": 1632,
+        "total": 21915,
+        "request_elapsed_ms": 20920
+      },
+      {
+        "part": "pelican-task",
+        "at_utc": "2026-12-16T18:55:32.357021965Z",
+        "stop": "toolUse",
+        "tools": [
+          "bash"
+        ],
+        "tool_call_ids": [
+          "call_16_0"
+        ],
+        "input": 252,
+        "cache_read": 20279,
+        "output": 3015,
+        "total": 23546,
+        "request_elapsed_ms": 16845
+      },
+      {
+        "part": "pelican-task",
+        "at_utc": "2026-12-16T18:55:36.584646755Z",
+        "stop": "toolUse",
+        "tools": [
+          "agentgrep"
+        ],
+        "tool_call_ids": [
+          "call_17_0"
+        ],
+        "input": 3314,
+        "cache_read": 20279,
+        "output": 75,
+        "total": 23668,
+        "request_elapsed_ms": 4077
+      },
+      {
+        "part": "pelican-task",
+        "at_utc": "2026-12-16T18:55:37.919158159Z",
+        "stop": "toolUse",
+        "tools": [
+          "read"
+        ],
+        "tool_call_ids": [
+          "call_18_0"
+        ],
+        "input": 123,
+        "cache_read": 23669,
+        "output": 54,
+        "total": 23846,
+        "request_elapsed_ms": 1291
+      },
+      {
+        "part": "pelican-task",
+        "at_utc": "2026-12-16T18:55:46.153443980Z",
+        "stop": "toolUse",
+        "tools": [
+          "read"
+        ],
+        "tool_call_ids": [
+          "call_19_0"
+        ],
+        "input": 3539,
+        "cache_read": 23846,
+        "output": 498,
+        "total": 27883,
+        "request_elapsed_ms": 8186
+      },
+      {
+        "part": "pelican-task",
+        "at_utc": "2026-12-16T18:55:50.696465570Z",
+        "stop": "toolUse",
+        "tools": [
+          "agentgrep"
+        ],
+        "tool_call_ids": [
+          "call_20_0"
+        ],
+        "input": 3765,
+        "cache_read": 23788,
+        "output": 73,
+        "total": 27626,
+        "request_elapsed_ms": 4501
+      },
+      {
+        "part": "pelican-task",
+        "at_utc": "2026-12-16T18:55:54.143360395Z",
+        "stop": "toolUse",
+        "tools": [
+          "read"
+        ],
+        "tool_call_ids": [
+          "call_21_0"
+        ],
+        "input": 96,
+        "cache_read": 27626,
+        "output": 55,
+        "total": 27777,
+        "request_elapsed_ms": 1593
+      },
+      {
+        "part": "pelican-task",
+        "at_utc": "2026-12-16T18:55:58.054873018Z",
+        "stop": "toolUse",
+        "tools": [
+          "read"
+        ],
+        "tool_call_ids": [
+          "call_22_0"
+        ],
+        "input": 3538,
+        "cache_read": 27778,
+        "output": 56,
+        "total": 31372,
+        "request_elapsed_ms": 3858
+      },
+      {
+        "part": "pelican-task",
+        "at_utc": "2026-12-16T18:56:05.429847750Z",
+        "stop": "toolUse",
+        "tools": [
+          "agentgrep"
+        ],
+        "tool_call_ids": [
+          "call_23_0"
+        ],
+        "input": 7075,
+        "cache_read": 27718,
+        "output": 75,
+        "total": 34868,
+        "request_elapsed_ms": 7324
+      },
+      {
+        "part": "pelican-task",
+        "at_utc": "2026-12-16T18:56:07.926402194Z",
+        "stop": "toolUse",
+        "tools": [
+          "bash"
+        ],
+        "tool_call_ids": [
+          "call_24_0"
+        ],
+        "input": 95,
+        "cache_read": 34869,
+        "output": 66,
+        "total": 35030,
+        "request_elapsed_ms": 1880
+      },
+      {
+        "part": "pelican-task",
+        "at_utc": "2026-12-16T18:56:13.407582455Z",
+        "stop": "toolUse",
+        "tools": [
+          "bash"
+        ],
+        "tool_call_ids": [
+          "call_25_0"
+        ],
+        "input": 242,
+        "cache_read": 35030,
+        "output": 411,
+        "total": 35683,
+        "request_elapsed_ms": 5317
+      },
+      {
+        "part": "pelican-task",
+        "at_utc": "2026-12-16T18:56:31.700053119Z",
+        "stop": "toolUse",
+        "tools": [
+          "bash"
+        ],
+        "tool_call_ids": [
+          "call_26_0"
+        ],
+        "input": 457,
+        "cache_read": 34960,
+        "output": 2867,
+        "total": 38284,
+        "request_elapsed_ms": 15244
+      },
+      {
+        "part": "pelican-task",
+        "at_utc": "2026-12-16T18:56:33.477256310Z",
+        "stop": "toolUse",
+        "tools": [
+          "bash"
+        ],
+        "tool_call_ids": [
+          "call_27_0"
+        ],
+        "input": 106,
+        "cache_read": 38285,
+        "output": 58,
+        "total": 38449,
+        "request_elapsed_ms": 1628
+      },
+      {
+        "part": "pelican-task",
+        "at_utc": "2026-12-16T18:56:36.668581565Z",
+        "stop": "stop",
+        "tools": [],
+        "tool_call_ids": [],
+        "input": 165,
+        "cache_read": 38450,
+        "output": 213,
+        "total": 38828,
+        "request_elapsed_ms": 3040
+      }
+    ]
+  },
+  "server_journal": {
+    "unit": "rustingstrata-iq2s.service",
+    "window_local": "2026-12-16 19:49:00+01:00 .. 19:56:45+01:00",
+    "totals": {
+      "finished_requests": 20,
+      "completion_tokens": 48768,
+      "decode_s": 388.52,
+      "expert_hit_rate_pct": 100.0
+    },
+    "requests": [
+      {
+        "at_local": "19:49:15",
+        "id": 8,
+        "prompt_tokens": 11237,
+        "cached_tokens": 0,
+        "output_tokens": 55,
+        "decode_s": 0.74,
+        "decode_tok_s": 74.8,
+        "finish": "tool_calls",
+        "mtp_drafts_accepted": 44,
+        "mtp_drafts_made": 52
+      },
+      {
+        "at_local": "19:49:17",
+        "id": 9,
+        "prompt_tokens": 11407,
+        "cached_tokens": 11293,
+        "output_tokens": 48,
+        "decode_s": 0.29,
+        "decode_tok_s": 168.2,
+        "finish": "tool_calls",
+        "mtp_drafts_accepted": 39,
+        "mtp_drafts_made": 48
+      },
+      {
+        "at_local": "19:49:46",
+        "id": 10,
+        "prompt_tokens": 11633,
+        "cached_tokens": 11456,
+        "output_tokens": 3235,
+        "decode_s": 28.08,
+        "decode_tok_s": 115.2,
+        "finish": "tool_calls",
+        "mtp_drafts_accepted": 1963,
+        "mtp_drafts_made": 5097
+      },
+      {
+        "at_local": "19:49:48",
+        "id": 11,
+        "prompt_tokens": 11884,
+        "cached_tokens": 11629,
+        "output_tokens": 132,
+        "decode_s": 0.77,
+        "decode_tok_s": 172.3,
+        "finish": "tool_calls",
+        "mtp_drafts_accepted": 100,
+        "mtp_drafts_made": 136
+      },
+      {
+        "at_local": "19:51:59",
+        "id": 12,
+        "prompt_tokens": 12223,
+        "cached_tokens": 11629,
+        "output_tokens": 15661,
+        "decode_s": 128.96,
+        "decode_tok_s": 121.4,
+        "finish": "tool_calls",
+        "mtp_drafts_accepted": 9920,
+        "mtp_drafts_made": 22958
+      },
+      {
+        "at_local": "19:54:54",
+        "id": 13,
+        "prompt_tokens": 15902,
+        "cached_tokens": 12219,
+        "output_tokens": 20489,
+        "decode_s": 171.55,
+        "decode_tok_s": 119.4,
+        "finish": "tool_calls",
+        "mtp_drafts_accepted": 12883,
+        "mtp_drafts_made": 30383
+      },
+      {
+        "at_local": "19:55:15",
+        "id": 15,
+        "prompt_tokens": 20283,
+        "cached_tokens": 15898,
+        "output_tokens": 1632,
+        "decode_s": 16.63,
+        "decode_tok_s": 98.1,
+        "finish": "tool_calls",
+        "mtp_drafts_accepted": 900,
+        "mtp_drafts_made": 2934
+      },
+      {
+        "at_local": "19:55:32",
+        "id": 16,
+        "prompt_tokens": 20531,
+        "cached_tokens": 20279,
+        "output_tokens": 3015,
+        "decode_s": 15.66,
+        "decode_tok_s": 192.6,
+        "finish": "tool_calls",
+        "mtp_drafts_accepted": 2323,
+        "mtp_drafts_made": 2780
+      },
+      {
+        "at_local": "19:55:36",
+        "id": 17,
+        "prompt_tokens": 23593,
+        "cached_tokens": 20279,
+        "output_tokens": 75,
+        "decode_s": 0.46,
+        "decode_tok_s": 163.5,
+        "finish": "tool_calls",
+        "mtp_drafts_accepted": 59,
+        "mtp_drafts_made": 76
+      },
+      {
+        "at_local": "19:55:37",
+        "id": 18,
+        "prompt_tokens": 23792,
+        "cached_tokens": 23669,
+        "output_tokens": 54,
+        "decode_s": 0.26,
+        "decode_tok_s": 205.2,
+        "finish": "tool_calls",
+        "mtp_drafts_accepted": 43,
+        "mtp_drafts_made": 44
+      },
+      {
+        "at_local": "19:55:46",
+        "id": 19,
+        "prompt_tokens": 27385,
+        "cached_tokens": 23846,
+        "output_tokens": 498,
+        "decode_s": 4.71,
+        "decode_tok_s": 105.6,
+        "finish": "tool_calls",
+        "mtp_drafts_accepted": 296,
+        "mtp_drafts_made": 808
+      },
+      {
+        "at_local": "19:55:50",
+        "id": 20,
+        "prompt_tokens": 27553,
+        "cached_tokens": 23788,
+        "output_tokens": 73,
+        "decode_s": 0.4,
+        "decode_tok_s": 183.8,
+        "finish": "tool_calls",
+        "mtp_drafts_accepted": 56,
+        "mtp_drafts_made": 68
+      },
+      {
+        "at_local": "19:55:54",
+        "id": 21,
+        "prompt_tokens": 27722,
+        "cached_tokens": 27626,
+        "output_tokens": 55,
+        "decode_s": 0.28,
+        "decode_tok_s": 198.6,
+        "finish": "tool_calls",
+        "mtp_drafts_accepted": 45,
+        "mtp_drafts_made": 48
+      },
+      {
+        "at_local": "19:55:58",
+        "id": 22,
+        "prompt_tokens": 31316,
+        "cached_tokens": 27778,
+        "output_tokens": 56,
+        "decode_s": 0.28,
+        "decode_tok_s": 199.4,
+        "finish": "tool_calls",
+        "mtp_drafts_accepted": 47,
+        "mtp_drafts_made": 48
+      },
+      {
+        "at_local": "19:56:05",
+        "id": 23,
+        "prompt_tokens": 34793,
+        "cached_tokens": 27718,
+        "output_tokens": 75,
+        "decode_s": 0.4,
+        "decode_tok_s": 185.3,
+        "finish": "tool_calls",
+        "mtp_drafts_accepted": 59,
+        "mtp_drafts_made": 68
+      },
+      {
+        "at_local": "19:56:07",
+        "id": 24,
+        "prompt_tokens": 34964,
+        "cached_tokens": 34869,
+        "output_tokens": 66,
+        "decode_s": 0.39,
+        "decode_tok_s": 167.3,
+        "finish": "tool_calls",
+        "mtp_drafts_accepted": 49,
+        "mtp_drafts_made": 68
+      },
+      {
+        "at_local": "19:56:13",
+        "id": 25,
+        "prompt_tokens": 35272,
+        "cached_tokens": 35030,
+        "output_tokens": 411,
+        "decode_s": 3.84,
+        "decode_tok_s": 107.0,
+        "finish": "tool_calls",
+        "mtp_drafts_accepted": 247,
+        "mtp_drafts_made": 668
+      },
+      {
+        "at_local": "19:56:31",
+        "id": 26,
+        "prompt_tokens": 35417,
+        "cached_tokens": 34960,
+        "output_tokens": 2867,
+        "decode_s": 12.93,
+        "decode_tok_s": 221.7,
+        "finish": "tool_calls",
+        "mtp_drafts_accepted": 2290,
+        "mtp_drafts_made": 2320
+      },
+      {
+        "at_local": "19:56:33",
+        "id": 27,
+        "prompt_tokens": 38391,
+        "cached_tokens": 38285,
+        "output_tokens": 58,
+        "decode_s": 0.31,
+        "decode_tok_s": 188.0,
+        "finish": "tool_calls",
+        "mtp_drafts_accepted": 48,
+        "mtp_drafts_made": 52
+      },
+      {
+        "at_local": "19:56:36",
+        "id": 28,
+        "prompt_tokens": 38615,
+        "cached_tokens": 38450,
+        "output_tokens": 213,
+        "decode_s": 1.58,
+        "decode_tok_s": 134.6,
+        "finish": "stop",
+        "mtp_drafts_accepted": 145,
+        "mtp_drafts_made": 276
+      }
+    ],
+    "observational_rate": {
+      "weighted_decode_tok_s": 125.5,
+      "weighted_decode_basis": "48768 output tokens / 388.52 s journal decode",
+      "per_request_decode_tok_s": {
+        "min": 74.8,
+        "max": 221.7,
+        "arithmetic_mean": 156.1
+      },
+      "wall_clock_tok_s": 108.2,
+      "wall_clock_basis": "48768 output tokens / 450.588 s task wall time",
+      "mtp_drafts_accepted": 31556,
+      "mtp_drafts_made": 68932,
+      "mtp_acceptance_pct": 45.8,
+      "note": "Observational variable-length agent workload; not comparable to the controlled bench (128 greedy tokens per prompt, 100% MTP draft acceptance on the v29 full-residency run)."
+    },
+    "notes": [
+      "20 of the 20 journal requests in the session window correspond to the 20 assistant turns in the jcode session journal.",
+      "All 20 requests used qwen4-iq2s-rs; finish=tool_calls on tool turns and finish=stop on the final turn; no composer, recap, or extra retry calls.",
+      "Service had 10,496/10,496 experts resident for the whole run; every request reported 100.0% expert hit rate.",
+      "jcode token_usage input_tokens is the full prompt_tokens; the input field here is uncached prompt_tokens - cache_read_input_tokens, matching the prior bundle convention.",
+      "The model's final assistant message cited a scratch copy of the SVG; the working-directory artifact saved here is the 6,026-byte file version."
+    ]
+  }
+}

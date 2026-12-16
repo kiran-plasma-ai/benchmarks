@@ -1,0 +1,81 @@
+# Qwen4-35B-A3B Ora 2.6bpw + Q8 engram on RX 6800 XT (RustingStrata 1.8.5 v29, MTP4, full experts, jcode)
+
+This is a benchmark bundle for a 35B-class Qwen4 MoE with vision, served by RustingStrata 1.8.5 (`integration/v185-patches`) on Vulkan with MTP4, Q8 engram, and all 10,496 experts resident, plus one completed real jcode agent task.
+
+## Standard benchmark (2026-12-16)
+
+Built-in `rustingstrata bench`, Vulkan, ctx 131072, KV q4, chunk 4096, MTP 4, short 129, vram-margin 1024, reps 2, service stopped, `--ple` Q8 engram:
+
+- pp 512: prefill 771.4 tok/s mean (636.4-906.4), decode 267.7 tok/s mean (266.1-269.2)
+- pp 4096: prefill 1546.1 tok/s mean (1545.9-1546.2), decode 253.3 tok/s mean (252.3-254.3)
+- pp 20000: prefill 1442.5 tok/s mean (1437.8-1447.2), decode 235.4 tok/s mean (226.8-243.9)
+- experts 10,496 / 10,496 resident, 100.0% hit rate, 0 misses, 0 swaps, 294.8 MB/token
+- MTP drafts accepted 612/614 (99.7%)
+- VRAM: 15,155,793,920 of 17,163,091,968 B observed while serving; binary SHA-256 53dc80b55b6a884d5a03b6b897e0907a59ad4a92f5a531fb891574422067f0c7
+
+## Pelican agent task (2026-12-16, jcode v1.9.0)
+
+- Task: create a seamless looping SVG animation of a pelican riding a bicycle from a 461-byte prompt (`read ./prompt`).
+- Image: 03_results/pelican-bicycle.svg (6,026 B, 7 `<animateTransform>`, 0 `<animate>`, XML valid, 760x440) and 03_results/pelican-bicycle.png (800x500 preview).
+- Task: 20 assistant turns, 20 tool calls (agentgrep 5, read 5, bash 10), 48,768 output tokens, 43,212 uncached input, 450,701 cache read, 542,681 total tokens, 450.6 s wall time (7m30.6s).
+- Full session start to final stop: 450.7 s (7m30.7s).
+- Service journal: 20 finished requests, 48,768 output tokens, 388.52 s decode; one-to-one match with assistant turns; every request 100.0% expert hit rate.
+- Observational rate: 125.5 tok/s weighted journal decode (48,768 / 388.52 s; per-request 74.8-221.7 tok/s, arithmetic mean 156.1), 108.2 tok/s wall-clock (48,768 / 450.6 s), aggregate MTP draft acceptance 45.8% (31,556 / 68,932). This is a variable-length agent workload; the controlled bench's 253.3 tok/s at 4K uses 128 greedy tokens per prompt and 99.7% MTP acceptance.
+- No HTML wrapper was written; the model's final message cited a scratch copy of the SVG, while the complete working-directory artifact is saved here. Two earlier restricted-tool attempts were stopped and excluded. No loop detector.
+
+## Model
+
+HF repo: oracomputing/Qwen4-35B-A3B-Ora-GGUF
+Shards:
+- Qwen4-35B-A3B-Ora-2.6bpw-00001-of-00002.gguf, 11,868,602,656 B
+- Qwen4-35B-A3B-Ora-2.6bpw-00002-of-00002.gguf, 11,520,258,240 B
+Projector:
+- mmproj-Qwen4-35B-A3B-BF16.gguf, 902,822,144 B
+Q8 engram table:
+- Qwen4-35B-A3B-engram-Q8_0.gguf_file, 21,760,487,616 B, SHA-256 0d6fdae2bf06db3dc0275cc307f147b2b4f74d0c1406f22713a6ee45ce4e31ec
+
+## Service profile
+
+- RustingStrata 1.8.5, `integration/v185-patches` at `ba920fca` (upstream `16f54463` + 26 local commits)
+- Q8 engram via `--ple`; MTP 4 with `STRATA_MTP_ADAPT=1`
+- unit sampling defaults: temp 1.0, top-k 20, top-p 0.95, min-p 0.01, presence penalty 1.5, repeat penalty 1.0
+- `--force-sampling` removed: jcode `qwen4-eval` extra_body applies to agent runs (temp 0.8, repeat 1.05, DRY, etc.)
+- reasoning: effort high; no thinking budget
+- KV q4, context 131072, chunk 4096, short 129, VRAM margin 1024 MiB
+
+## Install
+
+```sh
+hf download oracomputing/Qwen4-35B-A3B-Ora-GGUF \
+  Qwen4-35B-A3B-Ora-2.6bpw-00001-of-00002.gguf \
+  Qwen4-35B-A3B-Ora-2.6bpw-00002-of-00002.gguf \
+  mmproj-Qwen4-35B-A3B-BF16.gguf \
+  --local-dir /var/tmp/qwen4-ora-2.6bpw
+
+# Provide the Q8_0 engram at /var/tmp/qwen4-ora-2.6bpw/engram/Qwen4-35B-A3B-engram-Q8_0.gguf_file
+cargo build --release
+```
+
+Use 02_service/units/rustingstrata-ora26.service. Adjust %h/strata and /var/tmp paths. Invoke via a binary path whose basename is `rustingstrata`.
+
+## Files
+
+- README.md
+- CONTEXT.md
+- index.md
+- 01_hardware/reference.md
+- 01_hardware/output/host-20261216.json
+- 02_service/reference.md
+- 02_service/calibration-vulkan.json
+- 02_service/units/rustingstrata-ora26.service
+- 03_results/2026-12-16-v29-mtp4-benchmark.md
+- 03_results/2026-12-16-pelican-v29-mtp4-jcode.md
+- 03_results/data/pelican-session-20261216.json
+- 03_results/data/pelican-prompt.txt
+- 03_results/pelican-bicycle.svg
+- 03_results/pelican-bicycle.png
+- bench/README.md
+- bench/results/20261216-v29-mtp4-standard-bench.json
+- bench/results/20261216-v29-mtp4-standard-bench.log
+- bench/results/20261216-v29-mtp4-standard-bench.meta.json
+- _tools/tps.py
