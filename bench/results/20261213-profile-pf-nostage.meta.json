@@ -17,9 +17,9 @@
     "profile": "pf",
     "no_stage": true
   },
-  "binary": "/home/data3/node/models/qwen4/uncensored/work/bench/v18/rustingstrata",
+  "binary": "~/models/qwen4/uncensored/work/bench/v18/rustingstrata",
   "binary_sha256": "0af0070c45040985083c245e664f22e799bce80af2659305842c45c9dd731488",
-  "unit": "/home/data3/node/.config/systemd/user/rustingstrata-iq2s.service",
+  "unit": "~/.config/systemd/user/rustingstrata-iq2s.service",
   "unit_sha256": "e13ed609c78f021a50c0837372ca4f8847f6bdf3565edce2032a4be58565fc9f",
   "protocol": {
     "cold_prefix": "unique tag per row",

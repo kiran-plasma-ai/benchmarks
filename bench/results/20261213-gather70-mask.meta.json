@@ -16,9 +16,9 @@
     "kv_host": "all",
     "qsa_gather": "mask"
   },
-  "binary": "/home/data3/node/models/qwen4/uncensored/work/bench/rustingstrata.gather",
+  "binary": "~/models/qwen4/uncensored/work/bench/rustingstrata.gather",
   "binary_sha256": "a91fe2126bfecfbbb73fb057d367d934ddd502926541f422209ceb01528f44d3",
-  "unit": "/home/data3/node/.config/systemd/user/rustingstrata-iq2s.service",
+  "unit": "~/.config/systemd/user/rustingstrata-iq2s.service",
   "unit_sha256": "e13ed609c78f021a50c0837372ca4f8847f6bdf3565edce2032a4be58565fc9f",
   "protocol": {
     "cold_prefix": "unique tag per row",

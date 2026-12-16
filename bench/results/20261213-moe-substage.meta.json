@@ -18,9 +18,9 @@
     "kv_host": "all",
     "profile": "pf"
   },
-  "binary": "/home/data3/node/models/qwen4/uncensored/work/bench/rustingstrata.moe-prof",
+  "binary": "~/models/qwen4/uncensored/work/bench/rustingstrata.moe-prof",
   "binary_sha256": "77e9e4ee4e5e8b692cb6f521192936fd879107351a59322082aabd72b6c28511",
-  "unit": "/home/data3/node/.config/systemd/user/rustingstrata-iq2s.service",
+  "unit": "~/.config/systemd/user/rustingstrata-iq2s.service",
   "unit_sha256": "e13ed609c78f021a50c0837372ca4f8847f6bdf3565edce2032a4be58565fc9f",
   "protocol": {
     "cold_prefix": "unique tag per row",

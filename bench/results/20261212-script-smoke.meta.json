@@ -14,9 +14,9 @@
     "kv_host": "all",
     "slots": 1
   },
-  "binary": "/home/data3/node/models/qwen4/uncensored/work/bench/v18/rustingstrata",
+  "binary": "~/models/qwen4/uncensored/work/bench/v18/rustingstrata",
   "binary_sha256": "0af0070c45040985083c245e664f22e799bce80af2659305842c45c9dd731488",
-  "unit": "/home/data3/node/.config/systemd/user/rustingstrata-iq2s.service",
+  "unit": "~/.config/systemd/user/rustingstrata-iq2s.service",
   "unit_sha256": "4b96737dac7af89c925d1d89545b14ace8ebba52ccc6ef2a072f9b8591511536",
   "protocol": {
     "cold_prefix": "unique tag per row",
