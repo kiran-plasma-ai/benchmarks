@@ -3,9 +3,16 @@
 How to run both models well on a single RX 6800 XT (16 GB, RADV/Navi 21) + Ryzen 5 5600X (6 cores),
 with the sampling settings, service definitions, and measured observations that back them.
 
-**Engine:** `bin/v31/rustingstrata` — upstream RustingStrata v1.8.7 + local patch set (fork `main` =
-`cc91f064`). The one patch that matters for this GPU is the RADV `hd=64` fix (`pr/ldkv4-hd64`), without
-which Inkling (`hd=64`) attention reads corrupted KV on `--kv f16` and degrades on quantized KV.
+> **Verified:** 2026-12-21, on RustingStrata **v1.8.7** (`bin/v31`, fork `main` = `cc91f064`).
+> v1.8.8 is already available upstream; re-validate these numbers after any engine bump — sampling
+> behavior and kernel paths can shift between releases. Hardware-specific figures (expert residency,
+> tok/s) are for the RX 6800 XT + 5600X and will differ on other cards.
+
+**Paths.** Units below use `%h` (the service-user home, expanded by systemd) and `/var/tmp/...` for models — adjust both to
+your layout. The engine binary is `%h/strata/bin/v31/rustingstrata`.
+
+**The one patch that matters for this GPU:** the RADV `hd=64` fix (`pr/ldkv4-hd64`). Without it,
+Inkling (`hd=64`) attention reads corrupted KV on `--kv f16` and degrades on quantized KV.
 
 ---
 
@@ -13,15 +20,16 @@ which Inkling (`hd=64`) attention reads corrupted KV on `--kv f16` and degrades 
 
 | Knob | Qwen4-35B-A3B | Inkling-2-Mini | Why |
 |---|---|---|---|
-| Sampling | Card thinking-mode: temp 1.0 / top_p 0.95 / top_k 20 / min_p 0 / presence 0 | temp 0.6 / top_p 0.95 / min_p 0 | **The dominant failure variable.** Bad sampling corrupts long generations; these values are clean. |
+| Sampling | Card thinking-mode: temp 1.0 / top_p 0.95 / top_k 20 / min_p 0 / presence 0 | **model GGUF defaults** + `--temp 0.6 --top-k 32 --repeat-penalty 1.05` | **The dominant failure variable.** Bad sampling corrupts long generations. Qwen4 and Inkling want *different* profiles — do not carry Qwen4's profile onto Inkling. |
 | `--force-sampling` | yes | yes | Otherwise clients (omp/jcode) override with hostile temps. |
-| `--thinking-budget 8192` | yes | yes | Prevents unbounded `<think>` blocks that run to `finish=length`. |
-| DRY loop guard | `--dry-multiplier 0.8 --dry-base 1.75 --dry-allowed-length 2` | same | Active anti-loop; disabled inside `<tool_call>` spans by design. |
-| `--min-p` | **0.0** | **0.0** | `min-p 0.1` + temp 0.6 corrupts long structured output (measured). Keep at 0. |
+| `--thinking-budget 8192` | yes | n/a (Inkling unit doesn't set it) | Prevents unbounded `<think>` blocks that run to `finish=length` on Qwen4. |
+| DRY loop guard | `--dry-multiplier 0.8 --dry-base 1.75 --dry-allowed-length 2` | **none** (unit comment: don't carry Qwen4's DRY onto Inkling) | Qwen4 anti-loop; the Inkling profile uses repeat-penalty instead. |
+| `--min-p` | **0.0** | 0.0 (GGUF default; unit doesn't override) | `min-p 0.1` + temp 0.6 corrupts long structured output (measured on Inkling). Keep at 0. |
 | `--preserve-thinking` | true (default) | true | **Both replay=on and replay=off finished cleanly** on the pelican task — not the deciding factor. |
-| MTP / draft | `--mtp 3` (+Q8 PLE ngram) | none (no MTP head in file) | Qwen4 MTP3 gives ~70–90% draft acceptance. |
-| KV | `--kv q4` + `STRATA_KV_HOST=all` | `--kv q4` | Frees VRAM for expert residency; q4 == f16 for recall (measured). |
+| MTP / draft | `--mtp 3` (+Q8 PLE ngram) | none (no MTP head in file) | Qwen4 MTP3 gives ~70–90% draft acceptance. Inkling can't use MTP. |
+| KV | `--kv q4` + `STRATA_KV_HOST=all` | `--kv q4` | Frees VRAM for expert residency; q4 == f16 for recall (measured, Qwen4). |
 | LoRA | **none** (Pi LoRA costs −21% decode on Vulkan) | Pi LoRA, native GPU path | Qwen4 Pi LoRA not worth it here; Inkling's is free. |
+| `--repeat-penalty` | 1.0 (penalty off) | **1.05 / `--penalty-last-n 128`** | Mild repeat penalty is a safe anti-loop add (measured: doesn't corrupt JSON). |
 
 **The single most important finding:** the "models break at 40–50K" symptom is a **Qwen4 model
 behavior amplified by client sampling**, not engine state. Once sampling is card-aligned and
@@ -90,36 +98,50 @@ rate; MTP draft acceptance 74–90%; decode 110–166 tok/s (context-dependent);
 
 ### 2.2 Inkling-2-Mini (`rustingstrata-inkling.service`)
 
-Model: `Inkling-2-Mini UD-Q3_K_XL` + local Pi LoRA adapter.
+Model: `Inkling-2-Mini UD-Q3_K_XL` + Pi LoRA adapter + Q8_0 mmproj.
+
+> **Do not carry Qwen4's sampling onto Inkling.** Inkling uses its own profile (model GGUF defaults
+> + temp 0.6 / top_k 32 / repeat-penalty 1.05). The unit comment explicitly warns against porting
+> Qwen4's top_k 20 / top_p 0.95 / DRY / penalties across.
 
 ```ini
 [Unit]
-Description=RustingStrata Inkling-2-Mini (UD-Q3_K_XL + Pi LoRA + force-sampling + chunk 1024, Vulkan, 128K, v31)
+Description=RustingStrata (Inkling-2-Mini-UD-Q3_K_XL base, Vulkan tiled attn + Q4_K warp GEMV, v31 + RADV ldkv4 hd=64 fix)
 After=network.target
-Conflicts=rustingstrata-qwen4-q3k.service rustingstrata-iq2s.service rustingstrata-ui-mate.service llama-server-inkling.service rustingstrata-qwen4-ista.service rustingstrata-qwen4-cyber.service rustingstrata-uncensored.service rustingstrata-inkling-old.service
+Conflicts=rustingstrata-iq2s.service rustingstrata-qwen4-q3k.service rustingstrata-ui-mate.service rustingstrata-qwen4-cyber.service rustingstrata-qwen4-ista.service llama-server-inkling.service
 
 [Service]
 Type=simple
-Environment=STRATA_KV_HOST=all
+# Inkling 2 sizes its expert slabs after the prefill-chunk scratch: 2048 rows cost ~1.1 GiB of VRAM
+# and left only 13 expert-cache slots (36 tok/s decode at 20K). 512 rows keeps 22-23 of 24 layers'
+# experts in VRAM: decode 49.5 -> 61.9 tok/s at 512 and 36.3 -> 41.7 at 20K. The engine clamps the
+# chunk to this value.
+Environment=STRATA_DS_PF_TOKENS=512
 Environment=STRATA_NO_UPDATE_CHECK=1
 Environment=STRATA_VK_PRIORITY=low
-Environment=STRATA_PROMPT_CACHE_MAX_MB=1024
+Environment=STRATA_PROMPT_CACHE_MAX_MB=2048
 Environment=STRATA_PROMPT_CACHE_MAX_ENTRIES=4
+Environment=STRATA_PROMPT_CACHE_MBPS=64
 LogFilterPatterns=~^\[[0-9:]+\] decode:
+# Sampling: model GGUF defaults (temp 1.0, top_p 1.0, top_k 0, min_p 0.0) + temp 0.6 / top_k 32 /
+# repeat-penalty 1.05. No Qwen4 DRY / top_p 0.95. top_k 32 is bit-exact with v24's GPU topk_rows(32)
+# sampler (256 B readback instead of ~800 KB per token).
 ExecStart=%h/strata/tools/logfilter-serve.sh %h/strata/bin/v31/rustingstrata serve \
-    --model /home/data3/node/models/inkling2/Inkling-2-Mini-UD-Q3_K_XL.gguf \
-    --lora /home/data3/node/models/inkling2/Inkling-2-Mini-pi-adapted-lora-F16.gguf \
+    --model %h/models/inkling2/Inkling-2-Mini-UD-Q3_K_XL.gguf \
+    --mmproj %h/models/inkling2/mmproj-Inkling-2-Mini-Q8_0.gguf \
+    --lora %h/models/inkling2/Inkling-2-Mini-pi-adapted-lora-F16.gguf \
     --gpu --backend vulkan \
     --ctx 131072 \
     --kv q4 \
-    --temp 0.6 --top-p 0.95 --min-p 0.0 \
-    --force-sampling \
     --chunk 1024 \
-    --thinking-budget 8192 \
-    --dry-multiplier 0.8 --dry-base 1.75 --dry-allowed-length 2 \
+    --temp 0.6 \
+    --top-k 32 \
+    --repeat-penalty 1.05 \
+    --penalty-last-n 128 \
+    --force-sampling \
     --reasoning-effort high \
-    --prompt-cache /var/tmp/rustingstrata/inkling-pi-prompt-cache \
-    --vram-margin 1024 \
+    --prompt-cache /var/tmp/rustingstrata/inkling-q3_k_xl-pi-prompt-cache \
+    --vram-margin 640 \
     --alias inkling-q3_k_xl \
     --allowed-hosts host.docker.internal,172.17.0.1,%h \
     --addr 0.0.0.0:8882
@@ -167,6 +189,8 @@ remains unproven (needs a code toggle to isolate).
 
 ### 3.3 Model screening (what NOT to use)
 
+Evidence for each row lives in a benchmark branch (see the index `README.md` in this repo).
+
 | Model / config | Verdict | Evidence |
 |---|---|---|
 | **ISTA GSQ-RCO Q3_K** (16.6 GB) | **Keep — primary.** | Fastest (155–166 tok/s @ 70K), 8,967 experts resident, exact recall. |
@@ -182,7 +206,8 @@ remains unproven (needs a code toggle to isolate).
   `--kv f16` reads corrupted KV.
 - No MTP head in the file → no speculative decoding; decode ~48–63 tok/s (slower than Qwen4).
 - Pi LoRA is effectively free on Inkling (native GPU path); enabled.
-- **`--min-p` must stay 0.0**; `min-p 0.1` at temp 0.6 corrupts long output (measured).
+- Sampling is **not** Qwen4's profile — see §1 and §2.2. In particular, `--min-p` stays at the GGUF
+  default 0.0; a manual `min-p 0.1` at temp 0.6 was measured to corrupt long output.
 
 ---
 
@@ -198,8 +223,18 @@ remains unproven (needs a code toggle to isolate).
   `extraBody` sampling aligned to the card (temp 1.0 / top_p 0.95 / top_k 20 / min_p 0 / presence 0 /
   repeat 1.0 / dry 0.8·1.75·2). **jcode** `qwen4-eval` profile uses presence 1.5 + DRY — works, but
   presence 1.5 was measured to corrupt exact-ID recall at 45K; prefer presence 0.
-- **Ports:** `:8882` is the shared LLM port. Inkling currently owns it; the Qwen4 service and the
-  various test servers bind it alternately.
+- **Ports:** `:8882` is the shared LLM port; only one service should bind it at a time (the
+  `Conflicts=` rules enforce this). Start whichever model you need.
+
+### Symptom → fix
+
+| Symptom | Likely cause | Fix |
+|---|---|---|
+| Looping / repeated identical tool calls | Hostile client sampling overriding flags | Add `--force-sampling`; card-align temp/top_p/top_k |
+| `finish=length` mid-reasoning | Unbounded `<think>` | `--thinking-budget 8192` (Qwen4) |
+| Corrupted long structured output / non-ASCII | `min-p > 0` at temp < 1 | `--min-p 0.0` |
+| Garbled exact strings / IDs at long ctx | `presence_penalty 1.5` or `reasoning_effort low` | presence 0; effort high |
+| Slow decode, high CPU expert misses | Model too big for VRAM (more experts spilled) | Prefer a smaller quant (Q3_K over Q4_K_S) |
 
 ---
 
