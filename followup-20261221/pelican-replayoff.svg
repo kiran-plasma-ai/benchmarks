@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <!-- sky -->
+  <rect width="800" height="500" fill="#bfe3f2"/>
+  <!-- flat road -->
+  <rect y="420" width="800" height="80" fill="#5a5a5a"/>
+  <line x1="0" y1="420" x2="800" y2="420" stroke="#3a3a3a" stroke-width="3"/>
+  <line x1="0" y1="452" x2="800" y2="452" stroke="#f4d03f" stroke-width="4" stroke-dasharray="40 30">
+    <animate attributeName="stroke-dashoffset" from="0" to="-70" dur="0.6s" repeatCount="indefinite"/>
+  </line>
+
+  <!-- ================= BICYCLE ================= -->
+  <!-- rear wheel -->
+  <g>
+    <circle cx="260" cy="350" r="70" fill="none" stroke="#222" stroke-width="8"/>
+    <g stroke="#888" stroke-width="3">
+      <animateTransform attributeName="transform" type="rotate" from="0 260 350" to="360 260 350" dur="1s" repeatCount="indefinite"/>
+      <line x1="260" y1="285" x2="260" y2="415"/>
+      <line x1="195" y1="350" x2="325" y2="350"/>
+      <line x1="214" y1="304" x2="306" y2="396"/>
+      <line x1="306" y1="304" x2="214" y2="396"/>
+    </g>
+    <circle cx="260" cy="350" r="9" fill="#444"/>
+  </g>
+  <!-- front wheel -->
+  <g>
+    <circle cx="540" cy="350" r="70" fill="none" stroke="#222" stroke-width="8"/>
+    <g stroke="#888" stroke-width="3">
+      <animateTransform attributeName="transform" type="rotate" from="0 540 350" to="360 540 350" dur="1s" repeatCount="indefinite"/>
+      <line x1="540" y1="285" x2="540" y2="415"/>
+      <line x1="475" y1="350" x2="605" y2="350"/>
+      <line x1="494" y1="304" x2="586" y2="396"/>
+      <line x1="586" y1="304" x2="494" y2="396"/>
+    </g>
+    <circle cx="540" cy="350" r="9" fill="#444"/>
+  </g>
+
+  <!-- red frame -->
+  <g stroke="#d62828" stroke-width="9" fill="none" stroke-linecap="round">
+    <line x1="260" y1="350" x2="400" y2="335"/>   <!-- chainstay to crank -->
+    <line x1="260" y1="350" x2="330" y2="230"/>   <!-- seat tube -->
+    <line x1="330" y1="230" x2="400" y2="335"/>   <!-- down tube -->
+    <line x1="330" y1="230" x2="520" y2="225"/>   <!-- top tube -->
+    <line x1="400" y1="335" x2="540" y2="350"/>   <!-- fork... crank to front hub -->
+    <line x1="520" y1="225" x2="540" y2="350"/>   <!-- front tube -->
+  </g>
+  <!-- seat -->
+  <ellipse cx="330" cy="222" rx="28" ry="9" fill="#222"/>
+  <!-- handlebars (low, dropped) -->
+  <path d="M520 225 L545 205 Q555 195 545 190 L525 185" fill="none" stroke="#333" stroke-width="8" stroke-linecap="round"/>
+
+  <!-- crank + pedals (rotate around bottom bracket 400,335) -->
+  <g>
+    <animateTransform attributeName="transform" type="rotate" from="0 400 335" to="360 400 335" dur="2s" repeatCount="indefinite"/>
+    <line x1="400" y1="335" x2="400" y2="373" stroke="#555" stroke-width="7" stroke-linecap="round"/>
+    <line x1="400" y1="335" x2="400" y2="297" stroke="#555" stroke-width="7" stroke-linecap="round"/>
+    <rect x="382" y="369" width="36" height="10" rx="4" fill="#222"/>
+    <rect x="382" y="291" width="36" height="10" rx="4" fill="#222"/>
+    <!-- near foot + leg: counter-rotated to stay level while riding the pedal -->
+    <g>
+      <animateTransform attributeName="transform" type="rotate" from="0 400 374" to="-360 400 374" dur="2s" repeatCount="indefinite"/>
+      <line x1="400" y1="370" x2="385" y2="255" stroke="#e07b00" stroke-width="8" stroke-linecap="round"/>
+      <ellipse cx="400" cy="374" rx="20" ry="8" fill="#f59f0a"/>
+    </g>
+    <!-- far foot + leg -->
+    <g>
+      <animateTransform attributeName="transform" type="rotate" from="0 400 296" to="-360 400 296" dur="2s" repeatCount="indefinite"/>
+      <line x1="400" y1="292" x2="415" y2="255" stroke="#e07b00" stroke-width="8" stroke-linecap="round"/>
+      <ellipse cx="400" cy="296" rx="20" ry="8" fill="#f59f0a"/>
+    </g>
+  </g>
+
+  <!-- ================= PELICAN ================= -->
+  <!-- bobbing group: body + head -->
+  <g>
+    <animateTransform attributeName="transform" type="translate" values="0 0; 0 -7; 0 0" dur="1s" repeatCount="indefinite"/>
+    <!-- white body -->
+    <ellipse cx="400" cy="200" rx="95" ry="62" fill="#ffffff" stroke="#ddd" stroke-width="2"/>
+    <!-- wing -->
+    <ellipse cx="385" cy="205" rx="60" ry="38" fill="#f2f2f2" stroke="#ddd" stroke-width="2"/>
+    <!-- neck -->
+    <path d="M455 190 Q480 150 465 115" fill="none" stroke="#fff" stroke-width="26" stroke-linecap="round"/>
+    <!-- head -->
+    <circle cx="463" cy="108" r="26" fill="#ffffff" stroke="#ddd" stroke-width="2"/>
+    <!-- long orange-yellow beak, held high and right, clear of the handlebars -->
+    <path d="M480 100 Q560 88 585 100 Q555 112 482 116 Z" fill="#f4a300" stroke="#d98a00" stroke-width="2"/>
+    <!-- eye -->
+    <circle cx="468" cy="100" r="5" fill="#222"/>
+    <!-- little tail -->
+    <path d="M310 185 Q280 175 275 195 Q295 205 315 205 Z" fill="#fff" stroke="#ddd" stroke-width="2"/>
+  </g>
+</svg>

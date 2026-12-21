@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <!-- Background -->
+  <rect width="800" height="500" fill="#cfe8f5"/>
+  <rect y="420" width="800" height="80" fill="#8a8a8a"/>
+
+  <!-- Moving road dashes (seamless loop, period 80px) -->
+  <g fill="#f2f2f2">
+    <g>
+      <animateTransform attributeName="transform" type="translate"
+        from="0 0" to="-80 0" dur="1.2s" repeatCount="indefinite"/>
+      <rect x="-80" y="448" width="40" height="6"/>
+      <rect x="0"   y="448" width="40" height="6"/>
+      <rect x="80"  y="448" width="40" height="6"/>
+      <rect x="160" y="448" width="40" height="6"/>
+      <rect x="240" y="448" width="40" height="6"/>
+      <rect x="320" y="448" width="40" height="6"/>
+      <rect x="400" y="448" width="40" height="6"/>
+      <rect x="480" y="448" width="40" height="6"/>
+      <rect x="560" y="448" width="40" height="6"/>
+      <rect x="640" y="448" width="40" height="6"/>
+      <rect x="720" y="448" width="40" height="6"/>
+      <rect x="800" y="448" width="40" height="6"/>
+    </g>
+  </g>
+
+  <!-- ===== Bicycle ===== -->
+  <g stroke="#d32f2f" stroke-width="9" fill="none" stroke-linecap="round">
+    <!-- frame: bottom bracket to seat, seat to head tube, down tube, chain stays -->
+    <line x1="400" y1="330" x2="345" y2="230"/>
+    <line x1="345" y1="230" x2="505" y2="235"/>
+    <line x1="400" y1="330" x2="505" y2="235"/>
+    <line x1="400" y1="330" x2="300" y2="360"/>
+    <line x1="345" y1="230" x2="300" y2="360"/>
+  </g>
+
+  <!-- Rear wheel: hub (300,360), r=60, touches y=420 -->
+  <g>
+    <circle cx="300" cy="360" r="60" fill="none" stroke="#333" stroke-width="7"/>
+    <g stroke="#666" stroke-width="3">
+      <animateTransform attributeName="transform" type="rotate"
+        from="0 300 360" to="360 300 360" dur="1.2s" repeatCount="indefinite"/>
+      <line x1="300" y1="360" x2="300" y2="302"/>
+      <line x1="300" y1="360" x2="300" y2="418"/>
+      <line x1="300" y1="360" x2="242" y2="360"/>
+      <line x1="300" y1="360" x2="358" y2="360"/>
+      <line x1="300" y1="360" x2="341" y2="319"/>
+      <line x1="300" y1="360" x2="259" y2="401"/>
+      <line x1="300" y1="360" x2="259" y2="319"/>
+      <line x1="300" y1="360" x2="341" y2="401"/>
+    </g>
+    <circle cx="300" cy="360" r="8" fill="#333"/>
+  </g>
+
+  <!-- Front wheel: hub (520,360), r=60, touches y=420 (same ground line) -->
+  <g>
+    <circle cx="520" cy="360" r="60" fill="none" stroke="#333" stroke-width="7"/>
+    <g stroke="#666" stroke-width="3">
+      <animateTransform attributeName="transform" type="rotate"
+        from="0 520 360" to="360 520 360" dur="1.2s" repeatCount="indefinite"/>
+      <line x1="520" y1="360" x2="520" y2="302"/>
+      <line x1="520" y1="360" x2="520" y2="418"/>
+      <line x1="520" y1="360" x2="462" y2="360"/>
+      <line x1="520" y1="360" x2="578" y2="360"/>
+      <line x1="520" y1="360" x2="561" y2="319"/>
+      <line x1="520" y1="360" x2="479" y2="401"/>
+      <line x1="520" y1="360" x2="479" y2="319"/>
+      <line x1="520" y1="360" x2="561" y2="401"/>
+    </g>
+    <circle cx="520" cy="360" r="8" fill="#333"/>
+  </g>
+
+  <!-- Fork and handlebars -->
+  <g stroke="#d32f2f" stroke-width="9" fill="none" stroke-linecap="round">
+    <line x1="505" y1="235" x2="520" y2="360"/>
+    <line x1="505" y1="235" x2="540" y2="205"/>
+    <line x1="505" y1="235" x2="530" y2="215" stroke-width="6"/>
+  </g>
+  <circle cx="544" cy="202" r="7" fill="#333"/>
+
+  <!-- Seat -->
+  <line x1="325" y1="222" x2="365" y2="222" stroke="#333" stroke-width="10" stroke-linecap="round"/>
+
+  <!-- Crank & pedals: rotate around (400,330); feet ride on the pedals -->
+  <g>
+    <animateTransform attributeName="transform" type="rotate"
+      from="0 400 330" to="360 400 330" dur="1.2s" repeatCount="indefinite"/>
+    <line x1="400" y1="330" x2="400" y2="292" stroke="#555" stroke-width="6" stroke-linecap="round"/>
+    <line x1="400" y1="330" x2="400" y2="368" stroke="#555" stroke-width="6" stroke-linecap="round"/>
+    <!-- pedals -->
+    <rect x="386" y="286" width="28" height="9" rx="3" fill="#222"/>
+    <rect x="386" y="366" width="28" height="9" rx="3" fill="#222"/>
+    <!-- pelican feet, orange, attached to pedals -->
+    <ellipse cx="400" cy="282" rx="15" ry="8" fill="#f5a623"/>
+    <ellipse cx="400" cy="379" rx="15" ry="8" fill="#f5a623"/>
+  </g>
+  <circle cx="400" cy="330" r="10" fill="#555"/>
+
+  <!-- ===== Pelican (body group with pedaling bob, 2 bobs per crank revolution) ===== -->
+  <g>
+    <animateTransform attributeName="transform" type="translate"
+      values="0 0; 0 -6; 0 0" dur="0.6s" repeatCount="indefinite" calcMode="spline"
+      keyTimes="0; 0.5; 1" keySplines="0.4 0 0.6 1; 0.4 0 0.6 1"/>
+
+    <!-- legs down toward pedals -->
+    <path d="M 385 235 Q 395 265 400 285" stroke="#f5a623" stroke-width="8" fill="none" stroke-linecap="round"/>
+    <path d="M 405 235 Q 405 320 400 372" stroke="#f5a623" stroke-width="8" fill="none" stroke-linecap="round"/>
+
+    <!-- body -->
+    <ellipse cx="380" cy="185" rx="75" ry="55" fill="#ffffff" stroke="#ddd" stroke-width="2"/>
+    <!-- tail feathers -->
+    <path d="M 310 160 L 268 138 L 315 195 Z" fill="#ffffff" stroke="#ddd" stroke-width="2"/>
+    <!-- wing -->
+    <ellipse cx="372" cy="185" rx="48" ry="32" fill="#ececec" stroke="#ccc" stroke-width="2"/>
+
+    <!-- neck -->
+    <path d="M 440 165 Q 468 130 478 118" stroke="#ffffff" stroke-width="26" fill="none" stroke-linecap="round"/>
+
+    <!-- head -->
+    <circle cx="482" cy="112" r="24" fill="#ffffff" stroke="#ddd" stroke-width="2"/>
+    <!-- eye -->
+    <circle cx="490" cy="104" r="4.5" fill="#222"/>
+
+    <!-- beak: long, orange-yellow, angled slightly up, clear of the handlebars below -->
+    <path d="M 500 102 L 622 92 L 618 118 L 502 126 Z" fill="#f8b500"/>
+    <path d="M 500 112 L 620 105 L 618 118 L 502 126 Z" fill="#e09e00"/>
+    <!-- pouch hint -->
+    <path d="M 505 122 Q 545 158 585 118 L 502 126 Z" fill="#f5a623"/>
+  </g>
+</svg>
