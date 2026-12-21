@@ -3,13 +3,16 @@
 How to run both models well on a single RX 6800 XT (16 GB, RADV/Navi 21) + Ryzen 5 5600X (6 cores),
 with the sampling settings, service definitions, and measured observations that back them.
 
-> **Verified:** 2026-12-21, on RustingStrata **v1.8.7** (`bin/v31`, fork `main` = `cc91f064`).
-> v1.8.8 is already available upstream; re-validate these numbers after any engine bump — sampling
-> behavior and kernel paths can shift between releases. Hardware-specific figures (expert residency,
-> tok/s) are for the RX 6800 XT + 5600X and will differ on other cards.
+> **Verified:** 2026-12-22, on RustingStrata **v1.8.8** (`bin/v32`, fork `main` = `83ee4b3f`).
+> Re-validated on v1.8.8 (merge of upstream e59dbd14): pelican agent task finished cleanly at 63K
+> context, valid 7,672 B SMIL SVG, 0 `finish=length` truncations, 69% MTP acceptance, ~110 tok/s
+> decode. Kernel suite 54/54 incl. hd=64 Inkling. v1.8.8 changed Qwen4 GPU paths (dense
+> hyper-connections, RoPE interleave, PLE tiling) and the Vulkan SPIR-V toolchain — the sampling
+> guidance below held across the bump. Re-validate after any further engine bump; hardware-specific
+> figures (expert residency, tok/s) are for the RX 6800 XT + 5600X and will differ on other cards.
 
 **Paths.** Units below use `%h` (the service-user home, expanded by systemd) and `/var/tmp/...` for models — adjust both to
-your layout. The engine binary is `%h/strata/bin/v31/rustingstrata`.
+your layout. The engine binary is `%h/strata/bin/v32/rustingstrata` (v1.8.8).
 
 **The one patch that matters for this GPU:** the RADV `hd=64` fix (`pr/ldkv4-hd64`). Without it,
 Inkling (`hd=64`) attention reads corrupted KV on `--kv f16` and degrades on quantized KV.
