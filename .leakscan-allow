@@ -1,0 +1,5 @@
+# Reviewed false positives for leak-scan (each pattern matched against "file:line:content" hit lines).
+# This file itself carries pattern text, not real data:
+\.leakscan-allow:
+# docker0 bridge default (RFC 1918 172.16/12) — generic container host address, not a LAN host:
+allowed-hosts.*172\.17\.0\.1
