@@ -17,6 +17,7 @@ Each benchmark run or model/engine version lives on its own branch; `main` is th
 | `inkling2-v22` | `rx6800xt-inkling2-mini-ud-q3_k_xl-rustingstrata-vulkan-v22-benchmarks` | 3 | `a9003ad1fe5a` | Inkling 2 Mini UD-Q3_K_XL + pi LoRA on RustingStrata 1.8.4 v22 (controlled bench + jcode pelican) |
 | `qwen4-q3k-v31-cardaligned` | created from `main` with `wt switch --create` (local-only) | 1 new | `d3ae90bed` | Qwen4-35B-A3B ISTA GSQ-RCO Q3_K + Q8 ngram on RustingStrata 1.8.7 v31 with card-aligned sampling (engine v30→v187 A/B, 45K recall A/B, screening, long-context findings, omp pelican) |
 | `inkling2-v31-pi` | created from `main` with `wt switch --create` (local-only) | 1 new | `95f3e479` | Inkling 2 Mini UD-Q3_K_XL + Pi LoRA on RustingStrata 1.8.7 v31 tuned sampling (sampling-corruption isolation matrix, omp pelican) |
+| `qwen4-inkling-runbook` | created from `main` (local-only) | 1 new | `8a4d699` | Run-book: how to run Qwen4-35B-A3B + Inkling-2-Mini on RustingStrata v31 (service defs, card-aligned sampling, follow-up tests: empty-string XML / repeat-1.05 / replay-on-off cleared, grammar-lockup open; model screening) |
 
 All imported branches preserve the exact commit SHAs and trees of their source repositories. The branch
 histories are independent (unrelated roots); `main` is not an ancestor of the benchmark branches.
