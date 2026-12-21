@@ -1,0 +1,18 @@
+{
+  "requests": 7,
+  "finish_reasons": [
+    "tool_calls",
+    "tool_calls",
+    "tool_calls",
+    "tool_calls",
+    "tool_calls",
+    "tool_calls",
+    "stop"
+  ],
+  "output_tokens_total": 32220,
+  "decode_seconds_total": 315.08,
+  "weighted_decode_tok_s": 102.3,
+  "mtp_accepted": 15288,
+  "mtp_drafts": 22889,
+  "mtp_acceptance_pct": 66.8
+}

@@ -1,0 +1,15 @@
+[08:01:30] n-gram table: per_layer_token_embd.weight from /var/tmp/qwen4-ora-2.6bpw/engram/Qwen4-35B-A3B-engram-Q8_0.gguf_file
+[08:01:30] reading 11318 MB of Qwen4-35B-A3B-Ora-2.6bpw-00001-of-00002.gguf into the page cache in the background
+ATTENTION: default value of option radv_device_coherent_memory overridden by environment.
+[08:01:30] vulkan device 0: AMD Radeon RX 6800 XT (RADV NAVI21)
+[08:01:30] calibration: /home/data3/node/.cache/rusting_strata/strata-Qwen4-35B-A3B-Ora-2.6bpw-00001-of-00002-vulkan.json
+[08:01:40] GPU memory: 3310 MB for weights and state (KV 720 MB for 131072 tokens, prefill 1142 MB); plus 10496 of 10496 experts on the GPU in 9432 MB
+[08:01:40] settings: ctx 131072, kv q4, chunk 4096 (flag), mtp 4 (flag), short 129 (flag), threads 4 (default), cache-ram 4096 MB
+pp    512: prefill 610.7 (313.1-908.4) tok/s | tg 128: decode 232.0 (195.0-268.9) tok/s
+[08:01:43] expert traffic: 294.8 MB/token -> 83.1 GB/s at 268.9 tok/s
+pp   4096: prefill 1532.9 (1530.4-1535.5) tok/s | tg 128: decode 225.4 (195.1-255.6) tok/s
+[08:01:50] expert traffic: 294.8 MB/token -> 79.0 GB/s at 255.6 tok/s
+pp  20000: prefill 1434.2 (1433.4-1435.1) tok/s | tg 128: decode 204.5 (164.6-244.4) tok/s
+[08:02:19] expert traffic: 294.8 MB/token -> 75.5 GB/s at 244.4 tok/s
+[08:02:19] MTP drafts accepted 612/614 (99.7%)
+[08:02:19] expert hit rate 100.0% (0 misses), cache swaps 0

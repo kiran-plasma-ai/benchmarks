@@ -1,0 +1,12 @@
+# Qwen4 ISTA Q3_K v31 card-aligned — install and numbers
+
+Engine: RustingStrata 1.8.7, fork main `cc91f064`, binary SHA-256 `a5c4457f…24ae3`, Vulkan/RADV on RX 6800 XT 16 GB.
+Model: ISTA GSQ-RCO Q3_K, 16,614,736,160 B; ngram Q8 table 21,760,487,616 B (sha256 `0d6fdae2…`).
+Service: ctx 131072, KV q4, MTP 3, host KV, prompt-cache 2048 MB. Sampling (force-sampled): t1.0/k20/p0.95/min-p0/presence0/repeat1.0, DRY floor 0.8, thinking-budget 8192, effort high. Unit: 02_service/units/rustingstrata-qwen4-q3k.service.
+
+Numbers (2026-12-21, controlled):
+- Engine v30→v187, same weights: prefill 610.7→703.1 / 1532.9→1565.3 / 1434.2→1467.5 tok/s; decode 232.0→238.2 / 225.4→229.0 / 204.5→206.3 tok/s.
+- 45K exact recall: KV q4 = f16 = 5/5 greedy; presence 1.5 and effort low corrupt recall; temp ≥0.8 tail sampling admits garbage tokens on 3-bit quants.
+- Pelican omp: 9m09s, 63,995 out tok, 122.1 tok/s weighted decode, MTP accept 76.9%, peak ctx 87,372, 0 truncations, valid SVG.
+- Rejected: Q4_K_S (80–94 tok/s decode, 6,941 GPU experts), Ora 2.6bpw agent work (0/5 recall), Pi LoRA (−21% decode on Vulkan), blackadder engine (208 prefill / 27.8 decode tok/s on same weights).
+- Fix set for the 40–50K agent failures: maxTokens 32768, replayReasoningContent, card-aligned sampling + force-sampling, thinking-budget 8192. Root cause was client/model config, not the engine.

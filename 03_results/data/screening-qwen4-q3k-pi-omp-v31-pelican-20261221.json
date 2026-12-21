@@ -1,0 +1,24 @@
+{
+  "requests": 13,
+  "finish_reasons": [
+    "tool_calls",
+    "tool_calls",
+    "tool_calls",
+    "tool_calls",
+    "tool_calls",
+    "tool_calls",
+    "tool_calls",
+    "tool_calls",
+    "tool_calls",
+    "tool_calls",
+    "tool_calls",
+    "tool_calls",
+    "cut"
+  ],
+  "output_tokens_total": 45893,
+  "decode_seconds_total": 475.89,
+  "weighted_decode_tok_s": 96.4,
+  "mtp_accepted": 23368,
+  "mtp_drafts": 32742,
+  "mtp_acceptance_pct": 71.4
+}
