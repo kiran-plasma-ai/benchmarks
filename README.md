@@ -15,6 +15,8 @@ Each benchmark run or model/engine version lives on its own branch; `main` is th
 | `qwen4-ora26-v29-mtp4` | created from `main` with `wt switch --create` (local-only) | 1 new | `d66ac337eb08` | Qwen4 Ora 2.6bpw + Q8 engram on RustingStrata 1.8.5 v29 with MTP4 and full expert residency (controlled bench + jcode pelican) |
 | `inkling2-v21` | `rx6800xt-inkling2-mini-ud-q3_k_xl-rustingstrata-vulkan-v21-benchmarks` | 2 | `07b3be5a393f` | Inkling 2 Mini UD-Q3_K_XL + pi LoRA on RustingStrata 1.8.4 v21 (controlled bench + pelican) |
 | `inkling2-v22` | `rx6800xt-inkling2-mini-ud-q3_k_xl-rustingstrata-vulkan-v22-benchmarks` | 3 | `a9003ad1fe5a` | Inkling 2 Mini UD-Q3_K_XL + pi LoRA on RustingStrata 1.8.4 v22 (controlled bench + jcode pelican) |
+| `qwen4-q3k-v31-cardaligned` | created from `main` with `wt switch --create` (local-only) | 1 new | `d3ae90bed` | Qwen4-35B-A3B ISTA GSQ-RCO Q3_K + Q8 ngram on RustingStrata 1.8.7 v31 with card-aligned sampling (engine v30→v187 A/B, 45K recall A/B, screening, long-context findings, omp pelican) |
+| `inkling2-v31-pi` | created from `main` with `wt switch --create` (local-only) | 1 new | `95f3e479` | Inkling 2 Mini UD-Q3_K_XL + Pi LoRA on RustingStrata 1.8.7 v31 tuned sampling (sampling-corruption isolation matrix, omp pelican) |
 
 All imported branches preserve the exact commit SHAs and trees of their source repositories. The branch
 histories are independent (unrelated roots); `main` is not an ancestor of the benchmark branches.
