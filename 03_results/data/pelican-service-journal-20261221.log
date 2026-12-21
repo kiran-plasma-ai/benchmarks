@@ -1,0 +1,15 @@
+Dec 21 17:48:01 ima64 logfilter-serve.sh[25434]: [17:48:01] done: key=open model=inkling-q3_k_xl prompt=11677 tok (11556 cached) -> 16186 tok in 329.78 s, decode 49.1 tok/s, prefill 239.1 tok/s, finish=tool_calls
+Dec 21 17:48:01 ima64 logfilter-serve.sh[25434]: [17:48:01] request 7: POST /v1/chat/completions key=open model=inkling-q3_k_xl messages=8 stream=true tools=11
+Dec 21 17:48:04 ima64 logfilter-serve.sh[25434]: [17:48:04] done: key=open model=inkling-q3_k_xl prompt=27883 tok (27863 cached) -> 124 tok in 2.69 s, decode 46.0 tok/s, prefill 59.4 tok/s, finish=tool_calls
+Dec 21 17:48:04 ima64 logfilter-serve.sh[25434]: [17:48:04] request 8: POST /v1/chat/completions key=open model=inkling-q3_k_xl messages=10 stream=true tools=11
+Dec 21 17:48:06 ima64 logfilter-serve.sh[25434]: [17:48:06] done: key=open model=inkling-q3_k_xl prompt=28047 tok (28007 cached) -> 54 tok in 1.19 s, decode 45.6 tok/s, prefill 106.1 tok/s, finish=tool_calls
+Dec 21 17:48:06 ima64 logfilter-serve.sh[25434]: [17:48:06] request 9: POST /v1/chat/completions key=open model=inkling-q3_k_xl messages=12 stream=true tools=11
+Dec 21 17:48:07 ima64 logfilter-serve.sh[25434]: [17:48:07] done: key=open model=inkling-q3_k_xl prompt=28108 tok (28101 cached) -> 33 tok in 0.73 s, decode 45.2 tok/s, prefill 42.9 tok/s, finish=tool_calls
+Dec 21 17:48:07 ima64 logfilter-serve.sh[25434]: [17:48:07] request 10: POST /v1/chat/completions key=open model=inkling-q3_k_xl messages=14 stream=true tools=11
+Dec 21 17:48:12 ima64 logfilter-serve.sh[25434]: [17:48:12] done: key=open model=inkling-q3_k_xl prompt=28229 tok (28141 cached) -> 208 tok in 4.54 s, decode 45.8 tok/s, prefill 183.2 tok/s, finish=tool_calls
+Dec 21 17:48:12 ima64 logfilter-serve.sh[25434]: [17:48:12] request 11: POST /v1/chat/completions key=open model=inkling-q3_k_xl messages=16 stream=true tools=11
+Dec 21 17:48:14 ima64 logfilter-serve.sh[25434]: [17:48:14] done: key=open model=inkling-q3_k_xl prompt=28553 tok (28437 cached) -> 70 tok in 1.54 s, decode 45.5 tok/s, prefill 208.0 tok/s, finish=tool_calls
+Dec 21 17:48:14 ima64 logfilter-serve.sh[25434]: [17:48:14] request 12: POST /v1/chat/completions key=open model=inkling-q3_k_xl messages=18 stream=true tools=11
+Dec 21 17:48:16 ima64 logfilter-serve.sh[25434]: [17:48:16] done: key=open model=inkling-q3_k_xl prompt=28694 tok (28623 cached) -> 67 tok in 1.48 s, decode 45.3 tok/s, prefill 156.4 tok/s, finish=tool_calls
+Dec 21 17:48:16 ima64 logfilter-serve.sh[25434]: [17:48:16] request 13: POST /v1/chat/completions key=open model=inkling-q3_k_xl messages=20 stream=true tools=11
+Dec 21 17:48:35 ima64 logfilter-serve.sh[25434]: [17:48:35] done: key=open model=inkling-q3_k_xl prompt=28817 tok (28761 cached) -> 812 tok in 17.90 s, decode 45.4 tok/s, prefill 130.6 tok/s, finish=stop

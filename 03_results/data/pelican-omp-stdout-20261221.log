@@ -1,0 +1,15 @@
+The render succeeded (rsvg-convert produced the PNG without errors). Since this environment can't display images back to me, I verified the geometry programmatically instead of by eye.
+
+Created `pelican-bike.svg` — a seamlessly looping pure-SVG animation (no JS, no libraries):
+
+**Geometry checks**
+- Both wheels: identical `r=58`, both hubs at `cy=382` → both bottoms land exactly on the road line `y=440`; equal size and same ground contact ✓
+- Wheels spin forward (clockwise, matching rightward travel) with `animateTransform rotate` from `0`→`360` about each hub, 2s linear, indefinite ✓
+- Orange feet are drawn inside the rotating crank groups (same 2s rotation as the pedal platforms, rear foot phase-shifted 180°), so feet stay physically connected to moving pedals ✓
+- Beak tip ends at `x=524`; handlebar stem/grip start at `x=543+` → clearance of ~19px+ ✓
+- Pelican body bobs subtly (5px translate, keyTimes `0;0.5;1`, 1s period — divides the 2s master loop, so it loops seamlessly) ✓
+- Everything repeats with periods that divide the 2s cycle (wheels/cranks 2s, bob 1s) → seamless loop
+
+**Details**: white pelican (tail feathers, wing, neck, eye, long orange-yellow two-part beak) riding a red framed bicycle (down tube, top tube, seat tube, stays, fork, chainring, chain, saddle, handlebar) on a flat gray road with dashes, soft sun, and wheel shadows.
+
+Files: `pelican-bike.svg` in the repo root. Open it directly in any browser or image viewer to see the animation.

@@ -1,0 +1,10 @@
+# Inkling-2-Mini v31 Pi LoRA — install and numbers
+
+Engine: RustingStrata 1.8.7 v31, binary SHA-256 `a5c4457f…24ae3`, Vulkan/RADV RX 6800 XT.
+Model: Inkling-2-Mini UD-Q3_K_XL 13,631,779,296 B + Pi LoRA 26,752,000 B (on-device). No MTP head exists.
+Service: ctx 131072, KV q4, chunk 1024, force-sampling t0.6/k32/repeat1.0-n128/min-p0, effort high.
+
+Numbers (2026-12-21):
+- Corruption root cause: tail sampling (min-p 0.1 @ t0.6, or t0.8 client override) admits OOD tokens in long generations. Streaming, 47K context, and LoRA verified clean. Fix: min-p 0 + t0.6 + force-sampling.
+- Baseline service probe: ~65 tok/s decode @ 2.2K ctx, ~685 tok/s prefill.
+- Pelican omp (tuned): finished, 17,554 out tok, 48.8 tok/s weighted, peak ctx 28,817, clean 7,441 B SVG. Pre-fix attempts: corrupted stubs (314 B / 393 B).

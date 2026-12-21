@@ -1,0 +1,16 @@
+{
+  "requests": 8,
+  "finish_reasons": [
+    "tool_calls",
+    "tool_calls",
+    "tool_calls",
+    "tool_calls",
+    "tool_calls",
+    "tool_calls",
+    "tool_calls",
+    "stop"
+  ],
+  "output_tokens_total": 17554,
+  "weighted_decode_tok_s": 48.8,
+  "peak_prompt": 28817
+}
