@@ -45,13 +45,13 @@ streaming, and context length were each tested and exonerated.
 
 ### 2.1 Qwen4-35B-A3B (`rustingstrata-qwen4-q3k.service`)
 
-Model: ISTA-DASLab `GSQ-RCO Q3_K` (16.6 GB) + Q8 PLE ngram table + BF16 mmproj.
+Model: ISTA-DASLab `GSQ-RCO Q3_K` (16.6 GB) + Q8 PLE ngram table. **Text-only unit** (no `--mmproj` — Ora's vision projector is no longer used; block below matches `INSTALL-WORKBOOK.md`):
 
 ```ini
 [Unit]
-Description=RustingStrata (Qwen4-35B-A3B GSQ-RCO Q3_K + Q8 ngram + host KV + MTP3, Vulkan, 128K, v31)
+Description=RustingStrata Qwen4-35B-A3B Q3_K (Vulkan)
 After=network.target
-Conflicts=rustingstrata-iq2s.service rustingstrata-inkling.service rustingstrata-qwen4-cyber.service rustingstrata-qwen4-ista.service rustingstrata-ui-mate.service rustingstrata-uncensored.service llama-server-qwen4.service
+Conflicts=rustingstrata-inkling.service
 
 [Service]
 Type=simple
@@ -59,37 +59,21 @@ Environment=STRATA_MTP_ADAPT=1
 Environment=STRATA_KV_HOST=all
 Environment=STRATA_NO_UPDATE_CHECK=1
 Environment=STRATA_VK_PRIORITY=low
-Environment=STRATA_PROMPT_CACHE_MAX_MB=2048
-Environment=STRATA_PROMPT_CACHE_MAX_ENTRIES=4
-Environment=STRATA_PROMPT_CACHE_MBPS=64
-LogFilterPatterns=~^\[[0-9:]+\] decode:
-ExecStart=%h/strata/tools/logfilter-serve.sh %h/strata/bin/v31/rustingstrata serve \
-    --model /var/tmp/qwen4-q3k/Qwen4-35B-A3B-GSQ-RCO-Q3_K-00001-of-00002.gguf \
-    --ple /var/tmp/qwen4-q3k/ngram/Qwen4-35B-A3B-ngram-Q8_0.gguf \
-    --mmproj /var/tmp/qwen4-ora-2.6bpw/mmproj-Qwen4-35B-A3B-BF16.gguf \
-    --gpu --backend vulkan \
-    --ctx 131072 \
-    --kv q4 \
-    --mtp 3 \
-    --temp 1.0 --top-k 20 --top-p 0.95 --min-p 0.0 \
-    --presence-penalty 0.0 --repeat-penalty 1.0 \
-    --force-sampling \
-    --thinking-budget 8192 \
+Environment=STRATA_PROMPT_CACHE_MAX_MB=16384
+ExecStart=%h/strata/bin/v32/rustingstrata serve --gpu --backend vulkan \
+    --model %h/strata/models/qwen4/Qwen4-35B-A3B-GSQ-RCO-Q3_K-00001-of-00002.gguf \
+    --ple %h/strata/models/qwen4/ngram/Qwen4-35B-A3B-ngram-Q8_0.gguf \
+    --ctx 131072 --kv q4 --mtp 3 --chunk 2048 --short 32 \
+    --force-sampling --thinking-budget 8192 \
+    --temp 1.0 --top-k 20 --top-p 0.95 --min-p 0.0 --presence-penalty 0.0 \
+    --repeat-penalty 1.05 \
     --dry-multiplier 0.8 --dry-base 1.75 --dry-allowed-length 2 \
-    --penalty-last-n 128 \
     --reasoning-effort high \
-    --prompt-cache /var/tmp/rustingstrata/qwen4-q3k-prompt-cache \
-    --vram-margin 1024 \
-    --alias qwen4-q3k-rs \
-    --allowed-hosts host.docker.internal,172.17.0.1,%h \
-    --addr 0.0.0.0:8882
-Slice=ai.slice
-OOMScoreAdjust=500
-LimitMEMLOCK=infinity
-LimitNOFILE=65536
-Restart=on-failure
-RestartSec=10
+    --alias qwen4-q3k-rs --addr 0.0.0.0:8882
+ExecStop=/bin/kill -TERM $MAINPID
 TimeoutStopSec=30
+Restart=on-failure
+RestartSec=5
 
 [Install]
 WantedBy=default.target
@@ -293,7 +277,7 @@ Last verified: 2026-12-22, engine `v32` (upstream `v1.8.8` + all 6 local patches
   - Inkling's `done:` log lines omit `expert hit rate` (unlike Qwen4's); parse `(?:expert hit rate ([\d.]+)%)?` as optional.
   - Do not run via detached `nohup` from short-deadline tool shells — killing the launching job's cgroup kills the server mid-run. Run in a foreground command with a long timeout.
   - Never rely on `omp`'s default `models.yml` for local A/Bs: a wrong port or missing provider silently falls back to remote `modelRoles.default`. Always use an isolated `PI_CODING_AGENT_DIR` and assert `model` in the server's `done:` lines matches your alias.
-  - The Qwen4 unit's `--mmproj` path pointed into an archived Ora folder; harmless for text-only runs (not loaded unless vision is requested), remove `--mmproj` if that directory is deleted and vision isn't needed.
+  - The Qwen4 unit omits `--mmproj` (text-only); the old Ora BF16 projector path was removed along with the retired Ora model files.
 
 ### Reproduce
 Run **foreground** with both GPU services stopped (`systemctl --user stop rustingstrata-inkling.service rustingstrata-qwen4-q3k.service`), passing the engine binary explicitly. The script reads flags from the unit files in `~/.config/systemd/user/` and honours a wrapper script if `ExecStart` uses one:

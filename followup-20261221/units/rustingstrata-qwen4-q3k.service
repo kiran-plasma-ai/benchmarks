@@ -1,7 +1,7 @@
 [Unit]
-Description=RustingStrata server (Qwen4-35B-A3B GSQ-RCO Q3_K + Q8 ngram + host KV + calibrated chunk2048/short32/threads3 + MTP3, Vulkan, 128K, v31 upstream 1.8.7)
+Description=RustingStrata Qwen4-35B-A3B Q3_K (Vulkan)
 After=network.target
-Conflicts=rustingstrata-iq2s.service rustingstrata-inkling.service rustingstrata-qwen4-cyber.service rustingstrata-qwen4-ista.service rustingstrata-ui-mate.service rustingstrata-uncensored.service llama-server-qwen4.service
+Conflicts=rustingstrata-inkling.service
 
 [Service]
 Type=simple
@@ -9,43 +9,21 @@ Environment=STRATA_MTP_ADAPT=1
 Environment=STRATA_KV_HOST=all
 Environment=STRATA_NO_UPDATE_CHECK=1
 Environment=STRATA_VK_PRIORITY=low
-Environment=STRATA_PROMPT_CACHE_MAX_MB=2048
-Environment=STRATA_PROMPT_CACHE_MAX_ENTRIES=4
-Environment=STRATA_PROMPT_CACHE_MBPS=64
-LogFilterPatterns=~^\[[0-9:]+\] decode:
-ExecStart=%h/strata/tools/logfilter-serve.sh %h/strata/bin/v31/rustingstrata serve \
-    --model /var/tmp/qwen4-q3k/Qwen4-35B-A3B-GSQ-RCO-Q3_K-00001-of-00002.gguf \
-    --ple /var/tmp/qwen4-q3k/ngram/Qwen4-35B-A3B-ngram-Q8_0.gguf \
-    --mmproj /var/tmp/qwen4-ora-2.6bpw/mmproj-Qwen4-35B-A3B-BF16.gguf \
-    --gpu --backend vulkan \
-    --ctx 131072 \
-    --kv q4 \
-    --mtp 3 \
-    --temp 1.0 \
-    --top-k 20 \
-    --top-p 0.95 \
-    --min-p 0.0 \
-    --presence-penalty 0.0 \
-    --repeat-penalty 1.0 \
-    --force-sampling \
-    --thinking-budget 8192 \
-    --dry-multiplier 0.8 \
-    --dry-base 1.75 \
-    --dry-allowed-length 2 \
-    --penalty-last-n 128 \
+Environment=STRATA_PROMPT_CACHE_MAX_MB=16384
+ExecStart=%h/strata/bin/v32/rustingstrata serve --gpu --backend vulkan \
+    --model %h/strata/models/qwen4/Qwen4-35B-A3B-GSQ-RCO-Q3_K-00001-of-00002.gguf \
+    --ple %h/strata/models/qwen4/ngram/Qwen4-35B-A3B-ngram-Q8_0.gguf \
+    --ctx 131072 --kv q4 --mtp 3 --chunk 2048 --short 32 \
+    --force-sampling --thinking-budget 8192 \
+    --temp 1.0 --top-k 20 --top-p 0.95 --min-p 0.0 --presence-penalty 0.0 \
+    --repeat-penalty 1.05 \
+    --dry-multiplier 0.8 --dry-base 1.75 --dry-allowed-length 2 \
     --reasoning-effort high \
-    --prompt-cache /var/tmp/rustingstrata/qwen4-q3k-prompt-cache \
-    --vram-margin 1024 \
-    --alias qwen4-q3k-rs \
-    --allowed-hosts host.docker.internal,172.17.0.1,%h \
-    --addr 0.0.0.0:8882
-Slice=ai.slice
-OOMScoreAdjust=500
-LimitMEMLOCK=infinity
-LimitNOFILE=65536
-Restart=on-failure
-RestartSec=10
+    --alias qwen4-q3k-rs --addr 0.0.0.0:8882
+ExecStop=/bin/kill -TERM $MAINPID
 TimeoutStopSec=30
+Restart=on-failure
+RestartSec=5
 
 [Install]
 WantedBy=default.target
