@@ -199,9 +199,11 @@ def run_pelican(work: Path, base: str, model: str, log_path: Path, prompt_text: 
             "output_tokens_total": sum(t["out_tokens"] for t in turns),
             "decode_median_tok_s": dec[len(dec) // 2],
             "decode_mean_tok_s": round(statistics.mean(dec), 1),
-            "expert_hit_mean_pct": round(statistics.mean(t["expert_hit_pct"] for t in turns), 2),
             "finish_reasons": finishes,
         })
+        hits = [t["expert_hit_pct"] for t in turns if t["expert_hit_pct"] is not None]
+        if hits:
+            res["expert_hit_mean_pct"] = round(statistics.mean(hits), 2)
     # Instrument guard: refuse to score if our server did not serve the agent session.
     res["traffic_verified"] = len(turns) >= 5 and extra["retry_or_fallback_lines"] == 0
     if res["traffic_verified"]:
@@ -235,9 +237,10 @@ def main() -> int:
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--binary", type=Path, default=Path(__file__).resolve().parent / "rustingstrata", help="engine binary to run (default: ./rustingstrata next to script)")
     ap.add_argument("--port", type=int, default=8882)
-    ap.add_argument("--prompt-file", type=Path, default=Path(__file__).resolve().parent / "prompt.txt")
+    ap.add_argument("--prompt-file", type=Path, default=Path(__file__).resolve().parent / "pelican-prompt.txt")
     ap.add_argument("--units", nargs="+", required=True, metavar="NAME=UNIT.service")
     ap.add_argument("--unit-dir", type=Path, default=Path.home() / ".config/systemd/user")
+    ap.add_argument("--skip-pelican", action="store_true", help="run micro benchmark only")
     args = ap.parse_args()
 
     base = f"http://127.0.0.1:{args.port}"
@@ -284,9 +287,11 @@ def main() -> int:
             log(f"{name} healthy")
             micro = run_micro(base, log_path)
             log(f"{name} micro: {micro}")
-            pel = run_pelican(work, base, f"bench-{name}", log_path, prompt_text)
-            log(f"{name} pelican: exit={pel['omp_exit']} elapsed={pel['elapsed_s']}s turns={pel['verified_model_turns']} verified={pel['traffic_verified']} valid_svg={pel['svg_valid']}")
-            result = {"name": name, "unit": unit_name, "env_overrides": unit_env, "micro": micro, "pelican": pel}
+            result = {"name": name, "unit": unit_name, "env_overrides": unit_env, "micro": micro}
+            if not args.skip_pelican:
+                pel = run_pelican(work, base, f"bench-{name}", log_path, prompt_text)
+                log(f"{name} pelican: exit={pel['omp_exit']} elapsed={pel['elapsed_s']}s turns={pel['verified_model_turns']} verified={pel['traffic_verified']} valid_svg={pel['svg_valid']}")
+                result["pelican"] = pel
             (work / "result.json").write_text(json.dumps(result, indent=2))
             summary[name] = result
         finally:
