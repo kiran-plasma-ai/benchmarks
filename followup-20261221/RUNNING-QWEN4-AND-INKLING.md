@@ -262,3 +262,48 @@ omp run -p qwen4/qwen4-35b-a3b --auto-approve --max-time 12m "$(cat prompt)"
 rsvg-convert -w 780 -h 780 pelican-bicycle.svg -o out.png
 python3 -c "import xml.dom.minidom; xml.dom.minidom.parse('pelican-bicycle.svg'); print('valid')"
 ```
+
+---
+
+## 6. Head-to-head: Qwen4 vs Inkling on v1.8.8 (`v32`) — verified 2026-12-22
+
+Last verified: 2026-12-22, engine `v32` (upstream `v1.8.8` + all 6 local patches). Both candidates ran **sequentially on the same port (8882)** (16 GB VRAM allows only one model at a time), launched with the **exact `ExecStart` flags and `STRATA_*` env from their systemd units**, isolated prompt caches, and a verified local `omp` session (isolated `PI_CODING_AGENT_DIR`, `maxRetries: 0`, no fallback chains; session JSONL checked `resolvedModelIsFallback` absent and model id == local alias).
+
+### Identical-workload results
+
+| Metric | **Qwen4 Q3_K** (card-aligned + MTP3) | **Inkling-2-Mini UD-Q3_K_XL + Pi LoRA** |
+|---|---:|---:|
+| Micro: decode at ~16–20K prompt tokens | **110.3 tok/s** (512 out, 20,635 prompt) | **52.5 tok/s** (512 out, 16,421 prompt) |
+| Micro: prefill | **1,612 tok/s** | **529 tok/s** |
+| Micro: expert hit rate / MTP | 99.2% / 72.4% | n/a (no MTP on Inkling) |
+| Pelican wall time | **75 s** (exit 0, `finish=stop`) | **374 s** (exit 0, `finish=stop`) |
+| Verified server turns | 10 (all `bench-qwen4`) | 18 (all `bench-inkling`) |
+| Total generated tokens | **7,308** | **15,722** (~2.2×) |
+| Pelican decode speed (mean / median) | **133.2 / 138.4 tok/s** | **54.8 / 49.8 tok/s** |
+| Pelican expert hit / MTP | 99.09% / 73.9% last | n/a |
+| `finish=length` truncations | **0** (8 stop, 2 tool_calls) | **0** (8 stop, 10 tool_calls) |
+| SVG validity (XML + `2000/svg` namespace) | **Valid**, 6,353 B | **Valid**, 7,902 B |
+| SMIL animation tags | 5 (`rotate`, `translate`, `stroke-dashoffset`) | 11 (`rotate`, `translate`, `d` morph) |
+| Visual anatomy (`pelican-v32-*.png`) | Wheels equal on ground; beak clear of bars; **feet detached from crank** (dangle below) | Wheels equal on ground; beak clear; **stiff V-strut legs**, stray dark mark at top-left |
+
+### Observations
+- **Qwen4's card-aligned config is 2.5× faster end-to-end on the agent task and ~2.1× faster on decode** than Inkling+Pi LoRA on this 16 GB card — and finished in **75 seconds** with half the tokens. Why so much faster than the earlier 6–9 min runs: this run used `omp` `--print` with a clean isolated config and no fallback retries, and Qwen4 wrote one SVG in one pass instead of multi-turn rewriting.
+- **Inkling's Pi LoRA still thinks/writes ~2.2× more tokens** on the task; its decode is memory-bound (~50–55 tok/s) on the 16 GB card. Quality of the final drawing is comparable (neither got feet-on-pedals geometrically perfect in one pass).
+- **Instrumentation notes (important when reproducing):**
+  - Inkling's `done:` log lines omit `expert hit rate` (unlike Qwen4's); parse `(?:expert hit rate ([\d.]+)%)?` as optional.
+  - Do not run via detached `nohup` from short-deadline tool shells — killing the launching job's cgroup kills the server mid-run. Run in a foreground command with a long timeout.
+  - Never rely on `omp`'s default `models.yml` for local A/Bs: a wrong port or missing provider silently falls back to remote `modelRoles.default`. Always use an isolated `PI_CODING_AGENT_DIR` and assert `model` in the server's `done:` lines matches your alias.
+  - The Qwen4 unit's `--mmproj` path pointed into an archived Ora folder; harmless for text-only runs (not loaded unless vision is requested), remove `--mmproj` if that directory is deleted and vision isn't needed.
+
+### Reproduce
+Run **foreground** with both GPU services stopped (`systemctl --user stop rustingstrata-inkling.service rustingstrata-qwen4-q3k.service`), passing the engine binary explicitly. The script reads flags from the unit files in `~/.config/systemd/user/` and honours a wrapper script if `ExecStart` uses one:
+
+```bash
+systemctl --user stop rustingstrata-inkling.service rustingstrata-qwen4-q3k.service
+python3 followup-20261221/bench_compare.py \
+  --binary /path/to/bin/rustingstrata \
+  --prompt-file followup-20261221/pelican-prompt.txt \
+  --out ./out \
+  --port 8882 \
+  --units qwen4=rustingstrata-qwen4-q3k.service inkling=rustingstrata-inkling.service
+```
